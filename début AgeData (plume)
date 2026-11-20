@@ -1,0 +1,53 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+typedef struct ageData{
+	int genre;
+	int place;
+	int age;
+}AgeData;
+
+typedef struct chainonData{
+	AgeData elmt;
+	struct chainonData* suiv;
+}ChainonData;
+
+ChainonData* creation_chaine(AgeData a){
+	ChainonData* c = malloc(sizeof(ChainonData));
+	if(c == NULL){
+		exit(1);
+	}
+	c->suiv = NULL;
+	c->elmt = a;
+return c;
+}
+
+ChainonData* ajout_Fin(ChainonData* p, AgeData a){
+	ChainonData* c = creation_chaine(a);
+	if (p == NULL){
+		return c;
+	}
+	ChainonData* p1 = p;
+	while(p1->suiv != NULL){
+		p1 = p1->suiv;
+	}
+	p1->suiv = c;
+return p;
+}
+
+
+int main(){
+	FILE* f = NULL;
+	f = fopen("petite_data.csv", "r");//documents contenant une petite partie des donées
+	if (f == NULL){
+		printf("ouverture fichier impossible\n");
+		exit(1);
+	}
+	int a;
+	a = fscanf(f, "%d", &a);// prend la premiere valeur du fichier
+	
+	
+	
+	fclose(f);
+return 0;
+}
