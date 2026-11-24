@@ -1,0 +1,11 @@
+typedef struct accident{
+	int year;
+	int collision_id;
+	int vehicule_id;
+	int loc;
+	int type;
+	int severity;
+	int genre;
+	int age;
+	int purpose;
+}Accident;
