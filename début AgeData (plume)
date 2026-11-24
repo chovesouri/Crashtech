@@ -1,18 +1,24 @@
 #include<stdio.h>
 #include<stdlib.h>
 
-typedef struct ageData{
+typedef struct accident{
+	int year;
+	int collision_id;
+	int vehicule_id;
+	int loc;
+	int type;
+	int severity;
 	int genre;
-	int place;
 	int age;
-}AgeData;
+	int purpose;
+}Accident;
 
 typedef struct chainonData{
-	AgeData elmt;
+	Accident elmt;
 	struct chainonData* suiv;
 }ChainonData;
 
-ChainonData* creation_chaine(AgeData a){
+ChainonData* creation_chaine(Accident a){
 	ChainonData* c = malloc(sizeof(ChainonData));
 	if(c == NULL){
 		exit(1);
@@ -22,7 +28,7 @@ ChainonData* creation_chaine(AgeData a){
 return c;
 }
 
-ChainonData* ajout_Fin(ChainonData* p, AgeData a){
+ChainonData* ajout_Fin(ChainonData* p, Accident a){
 	ChainonData* c = creation_chaine(a);
 	if (p == NULL){
 		return c;
