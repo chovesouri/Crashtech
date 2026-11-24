@@ -75,8 +75,8 @@ int main(){
         	int col = 0;
 
         	while ((champ = strsep(&reste, ";")) != NULL) {
-        	
-        	// pour nous ce sera pas un print mais globalement c'est l'idée
+
+        		// on doit récupérer le contenue des cases
         	
             	printf("ligne %d, col %d : %s\n", num_ligne, col, champ);
             	// Pour un nombre : double x = strtod(champ, NULL);
