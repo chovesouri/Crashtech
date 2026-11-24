@@ -1,0 +1,92 @@
+#include<stdio.h>
+#include<string.h>
+#include<stdlib.h>
+
+typedef struct age_data{
+	int age;//mort-naissance
+	int type;
+	int genre;
+}Age_data;
+
+typedef struct chainonData{
+	Age_data elmt;
+	struct chainonData* suiv;
+}ChainonData;
+
+typedef struct file{
+	ChainonData* tete;
+	ChainonData* queue;
+}File;
+
+#define Max_Ligne 36 // le maximum de charactère qu'une ligne peu contenir
+
+ChainonData* creation_chainon(Age_data a){
+	ChainonData* c = malloc(sizeof(ChainonData));
+	if(c == NULL){
+		exit(1);
+	}
+	c->suiv = NULL;
+	c->elmt = a;
+return c;
+}
+
+Age_data initialisation(Age_data* a; int naissance, int mort, int type, int genre){
+	a->age = mort-naissance;
+	a->type = type;
+	a->genre = genre;
+return a;
+}
+
+File* ajout_File(File* f, Age_data a){
+	ChainonData* c = creation_chaine(a);
+	if (f == NULL){
+		return c;
+	}
+	f->queue = a;
+	a = f->queue;
+return f;
+}
+
+
+// il nous faut une file par age   /!\
+
+
+
+
+
+
+int main(){
+	FILE* f = NULL;
+	f = fopen("petite_data.csv", "r");
+	if (f == NULL){
+		printf("ouverture fichier impossible\n");
+		exit(1);
+	}
+// les données sont séparé par des points virgule donc faut faire un fgets jusqu'à tombé sur la colonne qu'on veut.
+	
+	char ligne[Max_Ligne];
+    	int num_ligne = 0;
+
+    	while (fgets(ligne, sizeof ligne, f)) {
+        	ligne[strcspn(ligne, "\r\n")] = '\0';   // retire le saut de ligne
+
+        	char *reste = ligne;
+        	char *champ;
+        	int col = 0;
+
+        	while ((champ = strsep(&reste, ";")) != NULL) {
+        	
+        	// pour nous ce sera pas un print mais globalement c'est l'idée
+        	
+            	printf("ligne %d, col %d : %s\n", num_ligne, col, champ);
+            	// Pour un nombre : double x = strtod(champ, NULL);
+            	col++;
+        	}
+        	num_ligne++;
+    	}
+	
+	
+	
+	fclose(f);
+return 0;
+}
