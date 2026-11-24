@@ -6,6 +6,6 @@ typedef struct accident{
 	int type;
 	int severity;
 	int genre;
-	int age;
+	int birth;
 	int purpose;
 }Accident;
