@@ -1,0 +1,107 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define N_ANNEES 20
+#define ANNEE_DEBUT 2005
+
+/* Statistiques agrégées par année */
+typedef struct {
+    int total_victimes;
+    int indemnes;       /* severity == 1 */
+    int tués;           /* severity == 2 */
+    int blesses_graves; /* severity == 3 */
+    int blesses_legers; /* severity == 4 */
+} StatsAnnuelle;
+
+/* Tableau statique : 1 case par année (2005..2024) */
+StatsAnnuelle stats[N_ANNEES];
+
+/* Lire le fichier CSV et agréger par année */
+int charger_csv(const char *chemin) {
+    FILE *f = fopen(chemin, "r");
+    if (!f) {
+        fprintf(stderr, "Erreur : impossible d'ouvrir %s\n", chemin);
+        return -1;
+    }
+
+    /* Ligne 1 = en-tête (year;collision_id;...) → on la saute */
+    char ligne[256];
+    if (!fgets(ligne, sizeof(ligne), f)) { fclose(f); return -1; }
+
+    int annee, collision_id, vehicule_id, location, user_type,
+        severity, gender, birth_year, purpose;
+
+    while (fscanf(f, "%d;%d;%d;%d;%d;%d;%d;%d;%d",
+                  &annee, &collision_id, &vehicule_id, &location,
+                  &user_type, &severity, &gender, &birth_year,
+                  &purpose) == 9) {
+
+        int idx = annee - ANNEE_DEBUT;
+        if (idx < 0 || idx >= N_ANNEES) continue; /* année hors plage */
+
+        stats[idx].total_victimes++;
+        switch (severity) {
+            case 1: stats[idx].indemnes++;       break;
+            case 2: stats[idx].tués++;           break;
+            case 3: stats[idx].blesses_graves++; break;
+            case 4: stats[idx].blesses_legers++; break;
+        }
+    }
+    fclose(f);
+    return 0;
+}
+
+/* Afficher les stats d'une année */
+void afficher_stats(int annee) {
+    int idx = annee - ANNEE_DEBUT;
+    if (idx < 0 || idx >= N_ANNEES) {
+        printf("Année %d hors plage %d–%d\n", annee, ANNEE_DEBUT, ANNEE_DEBUT + N_ANNEES - 1);
+        return;
+    }
+    const StatsAnnuelle *s = &stats[idx];
+    printf("\n===== %d =====\n", annee);
+    printf("  Victimes totales : %d\n", s->total_victimes);
+    printf("  Indemnes         : %d\n", s->indemnes);
+    printf("  Tués             : %d\n", s->tués);
+    printf("  Blessés graves   : %d\n", s->blesses_graves);
+    printf("  Blessés légers   : %d\n", s->blesses_legers);
+}
+
+/* Boucle interactive : l'utilisateur consulte autant d'années qu'il veut */
+void mode_year_data(void) {
+    int choix;
+    do {
+        printf("\n--- Statistiques par année (%d–%d) ---\n", ANNEE_DEBUT, ANNEE_DEBUT + N_ANNEES - 1);
+        printf("  1. Consulter une année\n");
+        printf("  0. Quitter\n");
+        printf("Choix : ");
+        scanf("%d", &choix);
+        if (choix == 1) {
+            int annee;
+            printf("Année : ");
+            scanf("%d", &annee);
+            afficher_stats(annee);
+        }
+    } while (choix != 0);
+}
+
+int main(int argc, char *argv[]) {
+    if (argc != 3) {
+        fprintf(stderr, "Usage : %s <mode> <fichier.csv>\n", argv[0]);
+        fprintf(stderr, "Modes : YEAR_DATA, ...\n");
+        return 1;
+    }
+
+    const char *mode    = argv[1];
+    const char *fichier = argv[2];
+
+    if (charger_csv(fichier) != 0) return 1;
+
+    if (strcmp(mode, "YEAR_DATA") == 0) {
+        mode_year_data();
+    }
+    /* else : autres modes à implémenter */
+
+    return 0;
+}   
