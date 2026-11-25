@@ -8,27 +8,17 @@ typedef struct age_data{
 	int genre;
 }Age_data;
 
-typedef struct chainonData{
-	Age_data elmt;
+typedef struct chainonData{// chaine des données
+	Age_data elm;
 	struct chainonData* suiv;
 }ChainonData;
 
-typedef struct file{
-	ChainonData* tete;
-	ChainonData* queue;
-}File;
+typedef struct chainAge{// chaine de la chaine des données
+	ChainonData* elmt;
+	struct chainAge* suivt;
+}ChainAge;
 
-#define Max_Ligne 36 // le maximum de charactère qu'une ligne peu contenir
-
-ChainonData* creation_chainon(Age_data a){
-	ChainonData* c = malloc(sizeof(ChainonData));
-	if(c == NULL){
-		exit(1);
-	}
-	c->suiv = NULL;
-	c->elmt = a;
-return c;
-}
+#define Max_Ligne 100 // le maximum de charactère qu'une ligne peu contenir
 
 Age_data initialisation(Age_data* a; int naissance, int mort, int type, int genre){
 	a->age = mort-naissance;
@@ -37,20 +27,167 @@ Age_data initialisation(Age_data* a; int naissance, int mort, int type, int genr
 return a;
 }
 
-File* ajout_File(File* f, Age_data a){
-	ChainonData* c = creation_chaine(a);
-	if (f == NULL){
-		return c;
+ChainonData* creation_chainon(Age_data a){//creée un chainon contenant les data
+	ChainonData* c = malloc(sizeof(ChainonData));
+	if(c == NULL){
+		exit(1);
 	}
-	f->queue = a;
-	a = f->queue;
+	c->suiv = NULL;
+	c->elm = a;
+return c;
+}
+
+ChainAge* creerChaine(ChainonData* a){//crée un chainon contenant les chainons contenant les data
+	ChainAge* c = malloc(sizeof(ChainAge));
+	if(a == NULL){
+		exit(1);
+	}
+	if(c == NULL){
+		exit(1);
+	}
+	c->suivt = NULL;
+	c->elmt = a;
+return c;
+}
+
+ChainAge* ajout_Fin(ChainAge* f, ChainonData* c){// une chaine par age
+	if (f == NULL){
+		if(c == NULL){
+			exit(1);
+		}
+		else{
+			return c;
+		}
+	}
+	ChainAge* p = f;
+	while (p->suivt != NULL){
+		if (p->elmt->elm->age == c->elm->age){
+			while(p->elmt->suiv != NULL){
+				p->elmt = p->elmt->suiv;
+			}
+			p->elmt->suiv = c;
+			return f;
+		}
+		else{
+			p = p->suivt;
+		}
+	}
+	p->suiv = creerChaine(c);
 return f;
 }
 
+float stat_femme(ChainonData* a){
+	if(a == NULL){
+		return 0;
+	}
+	int fem=0
+	int i = 0;
+	float statf;
+	ChainonData* p = a;
+	while(p->suiv != NULL){
+		if(p->elm->genre == 2){
+			fem = fem+1;
+		}
+		i++;
+		p = p->suiv;
+	}
+	statf = (fem/i)*100;
+return statf;
+}
 
-// il nous faut une file par age   /!\
+float stat_homme(ChainonData* a){
+	if(a == NULL){
+		return 0;
+	}
+	int hom=0
+	int i = 0;
+	float stath;
+	ChainonData* p = a;
+	while(p->suiv != NULL){
+		if(p->elm->genre == 1){
+			fem = fem+1;
+		}
+		i++;
+		p = p->suiv;
+	}
+	stath = (hom/i)*100;
+return stath;
+}
 
+float stat_nb(ChainonData* a){
+	if(a == NULL){
+		return 0;
+	}
+	int nb=0
+	int i = 0;
+	float statnb;
+	ChainonData* p = a;
+	while(p->suiv != NULL){
+		if((p->elm->genre != 1) && (p->elm->genre != 2)){
+			nb = nb+1;
+		}
+		i++;
+		p = p->suiv;
+	}
+	statnb = (nb/i)*100;
+return statnb;
+}
 
+float stat_conducteur(ChainonData* a){
+	if(a == NULL){
+		return 0;
+	}
+	int con=0;
+	int i = 0;
+	float statc;
+	ChainonData* p = a;
+	while(p->suiv != NULL){
+		if(p->elm->type == 1){
+			con = con+1;
+		}
+		i++;
+	}
+	statc = (con/i)*100;
+return statc
+}
+
+float stat_passager(ChainonData* a){
+	if(a == NULL){
+		return 0;
+	}
+	int pas=0;
+	int i = 0;
+	float statp;
+	ChainonData* p = a;
+	while(p->suiv != NULL){
+		if(p->elm->type == 2){
+			pas = pas+1;
+		}
+		i++;
+	}
+	statp = (pas/i)*100;
+return statp
+}
+
+float stat_pieton(ChainonData* a){
+	if(a == NULL){
+		return 0;
+	}
+	int pie=0;
+	int i = 0;
+	float statp;
+	ChainonData* p = a;
+	while(p->suiv != NULL){
+		if(p->elm->type == 3){
+			pie = pie+1;
+		}
+		i++;
+	}
+	statp = (pie/i)*100;
+return statp
+}
+
+// il manque le croisé des stat (proportions de femmes pietonne)
 
 
 
@@ -75,15 +212,19 @@ int main(){
         	int col = 0;
 
         	while ((champ = strsep(&reste, ";")) != NULL) {
-
-        		// on doit récupérer le contenue des cases
         	
-            	printf("ligne %d, col %d : %s\n", num_ligne, col, champ);
-            	// Pour un nombre : double x = strtod(champ, NULL);
-            	col++;
+        		// on doit récupérer le contenue des cases (&reste)
+            		printf("ligne %d, col %d : %s\n", num_ligne, col, champ);
+            		// Pour un nombre : double x = strtod(champ, NULL);
+            		col++;
         	}
         	num_ligne++;
     	}
+    	// afficher un graphe
+    	
+    	//demander à l'utilisateur ce qu'il veut voir comme stat
+	
+	printf("Quels statistique souhaitez-vous voir ?\n");
 	
 	
 	
