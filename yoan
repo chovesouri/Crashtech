@@ -1,5 +1,5 @@
 #include <stdio.h>
-
+#include <stdlib.h>
 
 typedef struct victime {
     int age;
@@ -19,7 +19,7 @@ typedef struct vehicule {
 } Vehicule;
 
 typedef struct accident {
-    int year;
+    int annee;
     int collision_id;
 
     Vehicule* vehicules;
@@ -35,6 +35,24 @@ typedef struct arbre {
 
     int equilibre;
 } Arbre;
+
+long long Creationdelacle(int annee, int collision_id) {
+    return (long long)year * 1000000000 + collision_id;
+}
+
+Arbre* creerArbre(long long r) {
+Arbre* noeud = malloc(sizeof(Arbre));
+if (noeud == NULL) {
+exit(EXIT_FAILURE);
+}
+noeud->cle = r;
+noeud->fg = NULL;
+noeud->fd = NULL;
+noeud->equilibre = 0;
+return noeud;
+}
+
+
 
 int max2(int a, int b) { return (a > b) ? a : b; }
 int min2(int a, int b) { return (a < b) ? a : b; }
@@ -92,6 +110,39 @@ return doubleRotationDroite(a);
 return a;
 }
 
+Arbre* insertionAVL(Arbre* a, int e, int* h) {
+if (a == NULL) {
+*h = 1; 
+return creerArbre(e);
+} else if (e < a->elmt) {
+a->fg = insertionAVL(a->fg, e, h);
+*h = -*h; 
+inversé
+} else if (e > a->elmt) {
+a->fd = insertionAVL(a->fd, e, h); 
+gardé
+} else {
+*h = 0; 
+return a;
+}
+if (*h != 0) {
+a->equilibre += *h; 
+a = equilibrageAVL(a); 
+if (a->equilibre == 0) {
+*h = 0; 
+} else {
+*h = 1; 
+}
+}
+return a;
+}
+void libererArbre(Arbre* a) {
+if (a != NULL) {
+libererArbre(a->fg); 
+libererArbre(a->fd); 
+free(a); 
+}
+}
 Arbre* recherche(Arbre* a, int e) {
 if (a == NULL) {
 return NULL;
@@ -103,17 +154,52 @@ return recherche(a->fg, e);
 return recherche(a->fd, e);
 }
 }
+ creationarbre(){
+ int a,b,c,d,e,f,g,h,i;
+ y="petite_data";
+FILE* f = fopen(y, "r");
+if (f == NULL) {
+    return -1;
+}
+char ligne[256];
+fgets(ligne, sizeof(ligne), f);
+fgets(ligne, sizeof(ligne), f);
+while (fscanf(f, "%d;%d;%d %d;%d;%d %d;%d;%d", &a, &b, &c ,&d ,&e ,&f ,&g ,&h, &i) == 9) {
+    insertionAVL(Arbre* x, int e, int* h);
+}
 
+}
 
 int main(){
+long long x;
+FILE* f = fopen(y, "r");
+if (f == NULL) {
+    return -1;
+}
+fgets(ligne, sizeof(ligne), f);
+fscanf(f, "%d;%d;%d %d;%d;%d %d;%d;%d", &a, &b, &c ,&d ,&e ,&f ,&g ,&h, &i)
+x=Creationdelacle(a,b);
+Arbre* racine = creerArbre(x);
+Arbre* courant = racine;
+
+for (int i = 0; i < 50; i++) {
+    courant->fg = creerArbre(99 - i);
+    courant = courant->fg;
+}
+
 int a,b;
+long long c;
 printf("donne ton annee");
 scanf("%d",&a);
 printf("donne ton id");
 scanf("%d",&b);
+c=Creationdelacle(a,b);
+recherche(,c);
 
-FILE* fichier = fopen(a, "r");
-FILE* fichier = fopen("test.txt", "r");
+
+
+
+
 scanf(
 return 0;
 }
