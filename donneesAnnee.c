@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "lecture.h"
+#include "Lecture.h"
 #include "donneesAnnee.h"
 
 int chargerDonneesAnnee(const char *nomFichier, StatsAnnee stats[]) {
