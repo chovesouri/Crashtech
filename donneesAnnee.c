@@ -20,4 +20,31 @@ int chargerDonneesAnnee(const char *nomFichier, StatsAnnee stats[]) {
         return 0;
     }
 
+   
+    while (fgets(texte, 256, fichier) != NULL) {
+        if (analyserLigne(texte, &l) == 0 || l.annee < 2005 || l.annee > 2024) {
+            printf("Erreur : ligne invalide ");
+            fclose(fichier);
+            return 0;
+        }
+
+        i = l.annee - 2005;   
+
+        if (l.severite == 1) {
+            stats[i].nbIndemnes++;
+        } else if (l.severite == 2) {
+            stats[i].nbTues++;
+        } else if (l.severite == 3) {
+            stats[i].nbBlessesGraves++;
+        } else if (l.severite == 4) {
+            stats[i].nbBlessesLegers++;
+        } else {
+            printf("Erreur : gravite non connue");
+            fclose(fichier);
+            return 0;
+        }
+    }
+
+    fclose(fichier);
+    return 1;
 }
