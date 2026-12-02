@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "lecture.h"
+#include "Lecture.h"
 
 int analyserLigne(const char *texte, Ligne *a) {
     int nb;
