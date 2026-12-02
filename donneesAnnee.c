@@ -3,9 +3,17 @@
 #include "donneesAnnee.h"
 
 int chargerDonneesAnnee(const char *nomFichier, StatsAnnee stats[]) {
+    
     char texte[256];
     Ligne l;
     int i;
+    for (i = 0; i < NB_ANNEES; i++) {
+    stats[i].nbAccidents = 0;
+    stats[i].nbIndemnes = 0;
+    stats[i].nbTues = 0;
+    stats[i].nbBlessesGraves = 0;
+    stats[i].nbBlessesLegers = 0;
+    }
     FILE *fichier = fopen(nomFichier, "r");
 
     if (fichier == NULL) {
@@ -43,6 +51,7 @@ int chargerDonneesAnnee(const char *nomFichier, StatsAnnee stats[]) {
             fclose(fichier);
             return 0;
         }
+        stats[i].nbAccidents++;
     }
 
     fclose(fichier);
