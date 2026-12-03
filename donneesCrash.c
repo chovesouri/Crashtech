@@ -55,7 +55,32 @@ Vehicule *trouverOuAjouterVehicule(Arbre *noeud, int id, int trajet){
     return nouveau;
 
 }
-    
+void ajouterVictime(Vehicule *v, const Ligne *l) {
+    if(v==NULL || l == NULL){
+        return;
+    }
+Victime *nouvelle = (Victime *)malloc(sizeof(Victime));
+    if (nouvelle == NULL) {
+        printf("Erreur : alloc mémoire pour victime");
+        exit(1);
+    }
+
+int agereel=l->annee-l->annee_naissance;
+    if(agereel<0 || agereel>130){
+        nouvelle->age = 255;
+        printf("inconnu !!");
+    }
+    else{
+        nouvelle->age = agereel;
+    }
+
+    nouvelle->type = l->utilisateur_type;
+    nouvelle->genre = l->genre;
+    nouvelle->severite = l->severite;
+    nouvelle->suivant = v->victimes;
+v->victimes = nouvelle;
+
+
 Arbre* creerArbre(long long cle) {
     Arbre* noeud = malloc(sizeof(Arbre));
 
