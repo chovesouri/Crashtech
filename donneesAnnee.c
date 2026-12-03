@@ -28,7 +28,9 @@ int chargerDonneesAnnee(const char *nomFichier, StatsAnnee stats[]) {
         return 0;
     }
 
-   
+   int dernier_collision_id = -1;
+    int derniere_annee = -1;
+    
     while (fgets(texte, 256, fichier) != NULL) {
         if (analyserLigne(texte, &l) == 0 || l.annee < 2005 || l.annee > 2024) {
             printf("Erreur : ligne invalide ");
@@ -51,7 +53,11 @@ int chargerDonneesAnnee(const char *nomFichier, StatsAnnee stats[]) {
             fclose(fichier);
             return 0;
         }
-        stats[i].nbAccidents++;
+       if (l.collision_id != dernier_collision_id || l.annee != derniere_annee) {
+            stats[i].nbAccidents++;
+            dernier_collision_id = l.collision_id;
+            derniere_annee = l.annee;
+        }
     }
 
     fclose(fichier);
