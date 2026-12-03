@@ -25,7 +25,37 @@ long long Creationdelacle(int annee, int collision_id) {
     return (long long)annee * 1000000000LL + collision_id;
 }
 
+Vehicule *trouverOuAjouterVehicule(Arbre *noeud, int id, int trajet){
+    if (noeud == NULL) {
+        return NULL;
+    }
+  Vehicule *courant=noeud->vehicules;
+    while(courant != NULL){
+  
+    if(courant->id == id){
+        return courant;
+    }
+    courant = courant->suivant;
+    }
 
+    Vehicule *nouveau = (Vehicule *)malloc(sizeof(Vehicule));
+    if (nouveau == NULL) {
+        printf("Erreur d'allocation mémoire pour le véhicule");
+        exit(1);
+    }
+   
+    nouveau->id = id;
+    nouveau->trajet = trajet;
+    nouveau->victimes = NULL;
+
+   
+    nouveau->suivant = noeud->vehicules;
+    noeud->vehicules = nouveau;
+
+    return nouveau;
+
+}
+    
 Arbre* creerArbre(long long cle) {
     Arbre* noeud = malloc(sizeof(Arbre));
 
