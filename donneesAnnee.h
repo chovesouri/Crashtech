@@ -15,4 +15,3 @@ int chargerDonneesAnnee(const char *nomFichier, StatsAnnee stats[]);
 
 #endif
 void ajouterVictime(Vehicule *v, const Ligne *l);
-#include "Lecture.h"
