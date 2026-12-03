@@ -36,12 +36,7 @@ Arbre* creerArbre(long long cle) {
     noeud->fg = NULL;
     noeud->fd = NULL;
     noeud->equilibre = 0;
-    noeud->accident.annee;
-    noeud->accident.collision_id;
-    noeud->accident.vehicules;
-    noeud->accident.vehicules.vehicule_id;
-    noeud->accident.vehicules.purpose;
-    noeud->accident.vehicules.victimes;
+    noeud->vehicules = NULL;
     
     
 
