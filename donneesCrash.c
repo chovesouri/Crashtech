@@ -2,44 +2,23 @@
 #include <stdlib.h>
 
 typedef struct victime {
-    int age;
-    int type;
-    int severity;
-    int genre;
-
-    struct victime* suivant;
+    unsigned char age, type, gravite, genre;
+    struct victime *suivant;
 } Victime;
 
-
 typedef struct vehicule {
-    int vehicule_id;
-    int purpose;
-
-    Victime* victimes;
-
-    struct vehicule* suivant;
+    int id;
+    signed char trajet;         
+    Victime *victimes;
+    struct vehicule *suivant;
 } Vehicule;
 
-
-typedef struct accident {
-    int annee;
-    int collision_id;
-
-    Vehicule* vehicules;
-} Accident;
-
-
 typedef struct arbre {
-    long long cle;
-
-    Accident accident;
-
-    struct arbre* fg;
-    struct arbre* fd;
-
-    int equilibre;
+    long long cle;               
+    Vehicule *vehicules;
+    struct arbre *fg, *fd;
+    signed char equilibre;
 } Arbre;
-
 
 long long Creationdelacle(int annee, int collision_id) {
     return (long long)annee * 1000000000LL + collision_id;
