@@ -16,7 +16,8 @@ typedef struct vehicule {
 typedef struct arbre {
     long long cle;               
     Vehicule *vehicules;
-    struct arbre *fg, *fd;
+    struct arbre *fg;
+    struct arbre *fd;
     signed char equilibre;
 } Arbre;
 
