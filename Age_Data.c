@@ -248,6 +248,16 @@ int main(){
     ChainonData* Cond;
     ChainonData* Pass;
     ChainonData* Piet;
+
+    ChainonData* CoFe;
+    ChainonData* CoHo;
+    ChainonData* CoNr;
+    ChainonData* PaFe;
+    ChainonData* PaHo;
+    ChainonData* PaNr;
+    ChainonData* PiFe;
+    ChainonData* PiHo;
+    ChainonData* PiNr;
     do{
 		do{
             printf("De quel âge souhaitez vous voir les statistiques?\n");
@@ -384,32 +394,52 @@ int main(){
 			}	
 		}while(((fhn != 1) && (fhn != 2)) && (fhn != 3));
         printf("Parmis les personnes accidentés de %d ans :\n", val);
+    
 		if ((cpp == 1) && (fhn == 1)){
-				// afficher conducteur femme 
+			CoFe = stat_conducteur(Fem);
+            float sCF =  stat(CoFe, StatAge);
+            printf("%f pourcents sont des femmes qui conduisaient\n", sCF);
 		}
 		else if ((cpp == 1) && (fhn == 2)){
-					// afficher conducteur homme
+			CoHo = stat_conducteur(Hom);
+            float sCH = stat(CoHo, StatAge);
+            printf("%f pourcents sont des hommes qui conduisaient\n", sCF) ;
 		}
 		else if ((cpp == 1) && (fhn == 3)){
-					// afficher conducteur nr
+			CoNr = stat_conducteur(Non_ref);
+            float sCN = stat(CoNr, StatAge);
+            printf("%f pourcents n'ont pas leurs genre référencés et conduisait\n", sCN);
 		}
 		else if ((cpp == 2) && (fhn == 1)){
-					// afficher passager femme
+			PaFe = stat_passager(Fem);
+            float sPaF = stat(PaFe, StatAge);
+            printf("%f pourcents sont des femmes qui etait passagères d'une voiture\n", sPaF);
 		}
 		else if ((cpp == 2) && (fhn == 2)){
-					// afficher passager homme
+			PaHo = stat_passager(Hom);
+            float sPaH = stat(Paho, StatAge);
+            printf("%f pourcents sont des hommes qui etait passages d'une voiture\n", sPaH);
 		}
 		else if ((cpp == 2) && (fhn == 3)){
-					// afficher passager nr
+			PaNr = stat_passager(Non_ref);
+            float sPaN = stat(PaNr, StatAge);
+            printf("%f pourcents n'ont pas leurs genre référencés et etait passages d'une voiture\n", sPaN);
 		}
 		else if ((cpp == 3) && (fhn == 1)){
-					// afficher pieton femme
+			PiFe = stat_pieton(Fem);
+            float sPiF = stat(PiFe, StatAge);
+            printf("%f pourcents sont des femmes qui etait pietonnes\n", sPiF);
 		}
 		else if ((cpp == 3) && (fhn == 2)){
-					// afficher pieton homme
+			PiHo = stat_pieton(Hom);
+            float sPiH = stat(PiHo, StatAge);
+            printf("%f pourcents sont des hommes qui etait pietons\n", sPiH);
 		}
 		else if ((cpp == 3) && (fhn == 3)){
-					// afficher pieton nr
+			PiNr = stat_pieton(Non_ref);
+            float sPiN = stat(PiNr, StatAge);
+            printf("%f pourcents n'ont pas leurs genre référencés et etait pietons\n", sPiN);
+            
 		}
         printf("Souhaitez vous voir une autres statistiques ?\n0 : Oui    1 : Non\n");
         do{	
