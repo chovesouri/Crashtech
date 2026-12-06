@@ -289,4 +289,70 @@ Arbre *chargerDonneesCrash(const char *nomFichier) {
   fclose(fichier);
   return racine;
 }
+/*  motif du trajet (0 a 6) */
+static const char *texteTrajet(int trajet) {
+    static const char *textes[] = {"non renseigne", "domicile-travail",
+        "domicile-ecole", "courses", "deplacement professionnel",
+        "loisirs", "autre"};
+    return textes[trajet];
+}
 
+/*  genre de la victime */
+static const char *texteGenre(int genre) {
+    if (genre == 1) {
+        return "homme";
+    }
+    if (genre == 2) {
+        return "femme";
+    }
+    return "non releve";
+}
+
+/*  type d'usager */
+static const char *texteType(int type) {
+    switch (type) {
+        case 1: return "conducteur";
+        case 2: return "passager";
+        case 3: return "pieton";
+        default: return "autre";
+    }
+}
+
+/*  gravite des blessures */
+static const char *texteGravite(int gravite) {
+    switch (gravite) {
+        case 1: return "indemne";
+        case 2: return "tue";
+        case 3: return "blesse grave";
+        case 4: return "blesse leger";
+        default: return "inconnue";
+    }
+}
+
+/* recapitulatif d'un accident, ses vehicules puis leurs victimes */
+void afficherAccident(const Arbre *noeud) {
+    if (noeud == NULL) {
+        return;
+    }
+
+    printf("\n===== Accident %lld / %lld =====\n",
+           noeud->cle / 1000000000LL, noeud->cle % 1000000000LL);
+
+    const Vehicule *v = noeud->vehicules;
+    while (v != NULL) {
+        printf("\nVehicule %d - trajet : %s\n", v->id, texteTrajet(v->trajet));
+
+        const Victime *p = v->victimes;
+        while (p != NULL) {
+            if (p->age == 255) {
+                printf("  - age inconnu");
+            } else {
+                printf("  - %d ans", p->age);
+            }
+            printf(", %s, %s, %s\n", texteGenre(p->genre),
+                   texteType(p->type), texteGravite(p->gravite));
+            p = p->suivant;
+        }
+        v = v->suivant;
+    }
+}
