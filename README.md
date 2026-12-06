@@ -1,33 +1,27 @@
-# Crash Tech
+# Crashtech
 
 Programme en C qui permet d'observer des statistiques sur les accidents de la route
-survenus en France entre 2005 et 2024, à partir d'un fichier CSV de l'Observatoire
-National Interministériel de la Sécurité Routière (ONISR).
+survenus en France entre 2005 et 2024, à partir d'un fichier CSV de l'ONISR.
 
 Projet de pré-ING2 (CY Tech) - année 2026-2027.
 
-**Auteurs :** _Prénom NOM_, _Prénom NOM_, _Prénom NOM_ (groupe de TD : _X_)
+**Auteurs :** Plume Peschet, Yoan Pachis, Ménélik Renaud--Mouriaux (trinôme : trinome_SUP_H)
 
-## Prérequis
 
-- Un compilateur C compatible C99 (`gcc`)
-- `make`
-- Un système Linux, macOS ou WSL
-
-## Compilation
+ Compilation
 
 ```
 make          # compile et produit l'exécutable ./crashTech
 make clean    # supprime les fichiers .o et l'exécutable
 ```
 
-## Utilisation
+ Utilisation
 
 Le programme attend **deux arguments** : le mode de traitement, puis le fichier de données.
 
-```
+
 ./crashTech <MODE> <fichier.csv>
-```
+
 
 | Mode         | Structure utilisée      | État                |
 |--------------|-------------------------|---------------------|
@@ -35,18 +29,12 @@ Le programme attend **deux arguments** : le mode de traitement, puis le fichier 
 | `CRASH_DATA` | AVL + listes chaînées   | terminé             |
 | `AGE_DATA`   | liste chaînée           | _en cours / à compléter_ |
 
-Exemples :
 
-```
-./crashTech YEAR_DATA data.csv
-./crashTech CRASH_DATA data.csv
-./crashTech AGE_DATA data.csv
-```
 
 En cas d'erreur (fichier introuvable, ligne mal formée, mode inconnu...), le programme
 affiche un message explicite sur la sortie d'erreur et s'arrête avec le code 1.
 
-### Mode YEAR_DATA
+ Mode YEAR_DATA
 
 Après le chargement, un menu demande l'année à consulter (entre 2005 et 2024).
 Pour l'année choisie, le programme affiche :
@@ -56,7 +44,7 @@ Pour l'année choisie, le programme affiche :
 
 On peut consulter autant d'années que l'on souhaite. Saisir `0` pour quitter.
 
-### Mode CRASH_DATA
+Mode CRASH_DATA
 
 Le programme charge tous les accidents dans un arbre AVL, puis demande l'année et
 l'identifiant (`collision_id`) d'un accident, séparés par un espace :
@@ -69,12 +57,13 @@ Il affiche alors les véhicules impliqués (identifiant et motif du trajet) et, 
 ses victimes (âge, genre, type d'usager et gravité). Si aucun accident ne correspond,
 le programme l'indique. Saisir `0 0` pour quitter.
 
-### Mode AGE_DATA
+ Mode AGE_DATA
 
-_À compléter quand le mode sera terminé : statistiques par âge (type d'usager et genre),
-filtres possibles, affichage en pyramide des âges._
 
-## Format du fichier de données
+
+
+
+Format du fichier de données
 
 Fichier CSV, colonnes séparées par des points-virgules, **une ligne par victime**,
 avec une ligne d'en-tête :
@@ -96,30 +85,11 @@ year;collision_id;vehicle_id;location;user_type;severity;gender;birth_year;purpo
 | `birth_year`   | année de naissance                                         |
 | `purpose`      | motif du trajet (0/-1 non renseigné, 1 à 5 motifs, 6+ autres) |
 
-## Organisation du code
 
-| Fichier                     | Rôle                                                         |
-|-----------------------------|--------------------------------------------------------------|
-| `main.c`                    | analyse des arguments, menus des modes                       |
-| `Lecture.c` / `Lecture.h`   | lecture et analyse d'une ligne du CSV (structure `Ligne`)    |
-| `donneesAnnee.c` / `.h`     | mode `YEAR_DATA` : tableau de statistiques par année         |
-| `donneesCrash.c` / `.h`     | mode `CRASH_DATA` : AVL des accidents, véhicules, victimes   |
-| `Makefile`                  | compilation et nettoyage                                     |
 
-Pour ajouter un module, l'ajouter aux listes `SRCS` et `HDRS` du `Makefile`.
 
-## Choix techniques
 
-- Mémoire : structures compactes (`unsigned char` pour l'âge, le type, le genre et la gravité ;
-  `signed char` pour le motif du trajet et l'équilibre de l'AVL).
-- Toutes les allocations dynamiques sont libérées avant la fin normale du programme
-  (vérifié avec `valgrind --leak-check=full`).
-- Un accident est identifié dans l'AVL par la clé `année * 1 000 000 000 + collision_id`.
-
-## Limitations connues
-
-- Le fichier doit respecter exactement le format ci-dessus ; une ligne mal formée,
-  une année hors de 2005-2024 ou une cellule vide arrête le programme.
+LIMITATIONS CONNUES 
 - `vehicle_id` doit être un nombre entier.
 - Le comptage des accidents de `YEAR_DATA` suppose que les lignes d'un même accident
   sont consécutives dans le fichier.
