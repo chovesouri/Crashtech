@@ -116,7 +116,7 @@ int main(int argc, char *argv[]) {
         printf("Memoire liberee. Consultation CRASH_DATA terminee.\n");
 
  
-    // MODE INCONNU
+    // MODE INEXISTANT
  
     } else {
         fprintf(stderr, "Erreur : Le mode '%s' est inconnu.\n", mode);
