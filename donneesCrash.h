@@ -21,4 +21,10 @@ typedef struct arbre {
 } Arbre;
 Vehicule *trouverOuAjouterVehicule(Arbre *noeud, int id, int trajet);
 void ajouterVictime(Vehicule *v, const Ligne *l);
+long long Creationdelacle(int annee, int collision_id);
+Arbre* recherche(Arbre* a, long long e);
+void libererArbre(Arbre* a);
+Arbre *chargerDonneesCrash(const char *nomFichier);
+void afficherAccident(const Arbre *noeud);
+
 #define DONNEES_CRASH_H
