@@ -36,7 +36,8 @@ int main(int argc, char *argv[]) {
             return EXIT_FAILURE;
         }
 
-        int annee;
+        int annee = -1;
+       
         do {
             printf("\n=====================================\n");
             printf("         MENU 1 - YEAR_DATA\n");
