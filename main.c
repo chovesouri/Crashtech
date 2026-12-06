@@ -5,7 +5,7 @@
 #include "Lecture.h"
 #include "donneesAnnee.h"
 #include "donneesCrash.h"
-// #include "donneesAge.h" // À décommenter une fois votre module donneesAge.h prêt
+
 
 void afficherUsage(const char *nomProgramme) {
     fprintf(stderr, "Usage: %s <MODE> <fichier.csv>\n", nomProgramme);
@@ -24,9 +24,9 @@ int main(int argc, char *argv[]) {
     const char *mode = argv[1];
     const char *nomFichier = argv[2];
 
-    // =========================================================================
+    
     // MODE 1 : YEAR_DATA (Tableau statique)
-    // =========================================================================
+   
     if (strcmp(mode, "YEAR_DATA") == 0) {
         StatsAnnee stats[NB_ANNEES];
 
@@ -64,19 +64,15 @@ int main(int argc, char *argv[]) {
 
         printf("Consultation YEAR_DATA terminee.\n");
 
-    // =========================================================================
+ 
     // MODE 2 : AGE_DATA (Liste chainee)
-    // =========================================================================
+  
     } else if (strcmp(mode, "AGE_DATA") == 0) {
         printf("Chargement des donnees pour AGE_DATA...\n");
-        // Exemple d'appel une fois donneesAge.h prêt :
-        // ChainAge *listeAges = chargerDonneesAge(nomFichier);
-        // menuAgeData(listeAges);
-        // libererListeAges(listeAges);
+        
 
-    // =========================================================================
     // MODE 3 : CRASH_DATA (Arbre AVL)
-    // =========================================================================
+  
     } else if (strcmp(mode, "CRASH_DATA") == 0) {
         printf("Chargement des donnees dans l'arbre AVL pour CRASH_DATA...\n");
         Arbre *racine = chargerDonneesCrash(nomFichier);
@@ -119,9 +115,9 @@ int main(int argc, char *argv[]) {
         libererArbre(racine);
         printf("Memoire liberee. Consultation CRASH_DATA terminee.\n");
 
-    // =========================================================================
+ 
     // MODE INCONNU
-    // =========================================================================
+ 
     } else {
         fprintf(stderr, "Erreur : Le mode '%s' est inconnu.\n", mode);
         afficherUsage(argv[0]);
