@@ -225,7 +225,18 @@ void libererArbre(Arbre* a) {
     if (a != NULL) {
         libererArbre(a->fg);
         libererArbre(a->fd);
-
+        Vehicule *v = a->vehicules;
+while (v != NULL) {
+    Victime *p=v->victimes;
+  while (p != NULL) {
+        Victime *suivant = p->suivant; // garder le suivant avant free
+        free(p);
+        p = suivant;
+    }
+    Vehicule *suivant = v->suivant; // garder le suivant avant free
+    free(v);
+    v = suivant;
+}
         free(a);
     }
 }
