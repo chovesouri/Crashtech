@@ -256,6 +256,7 @@ Arbre* recherche(Arbre* a, long long e) {
         return recherche(a->fd, e);
     }
 }
+
 Arbre *chargerDonneesCrash(const char *nomFichier) {
     char texte[256];
     Ligne l;
@@ -269,13 +270,11 @@ Arbre *chargerDonneesCrash(const char *nomFichier) {
         exit(EXIT_FAILURE);
     }
 
-    /* on saute la ligne d'en-tete */
     if (fgets(texte, sizeof texte, fichier) == NULL) {
         fprintf(stderr, "Erreur : fichier vide\n");
         exit(EXIT_FAILURE);
     }
-
-    while (fgets(texte, sizeof texte, fichier) != NULL) {
+   while (fgets(texte, sizeof texte, fichier) != NULL) {
         numeroLigne++;
    if (analyserLigne(texte, &l) == 0 || l.annee < 2005 || l.annee > 2024) {
             fprintf(stderr, "Erreur : ligne %d invalide ", numeroLigne);
