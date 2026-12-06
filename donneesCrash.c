@@ -22,8 +22,8 @@ Vehicule *trouverOuAjouterVehicule(Arbre *noeud, int id, int trajet){
 
     Vehicule *nouveau = (Vehicule *)malloc(sizeof(Vehicule));
     if (nouveau == NULL) {
-        printf("Erreur d'allocation mémoire pour le véhicule");
-        exit(1);
+        fprintf(stderr,"Erreur d'allocation mémoire pour le véhicule");
+        exit(EXIT_FAILURE)
     }
    
     nouveau->id = id;
@@ -241,77 +241,3 @@ Arbre* recherche(Arbre* a, long long e) {
 }
 
 
-Arbre* creationarbre(char* chemin) {
-    int annee, collision_id;
-    int c, d, e, f, g, h, i;
-    int hauteur = 0;
-
-    FILE* fichier = fopen(chemin, "r");
-
-    if (fichier == NULL) {
-        return NULL;
-    }
-
-    char ligne[256];
-
-    // Sauter les deux premières lignes
-    if (fgets(ligne, sizeof(ligne), fichier) == NULL ||
-        fgets(ligne, sizeof(ligne), fichier) == NULL) {
-
-        fclose(fichier);
-
-        return NULL;
-    }
-
-    Arbre* racine = NULL;
-
-    while (fscanf(
-        fichier,
-        "%d;%d;%d;%d;%d;%d;%d;%d;%d",
-        &annee, &collision_id, &c,
-        &d, &e, &f, &g, &h, &i
-    ) == 9) {
-
-        long long cle = Creationdelacle(annee, collision_id);
-
-        racine = insertionAVL(racine, cle, &hauteur);
-    }
-
-    fclose(fichier);
-
-    return racine;
-}
-
-
-int main(void) {
-    Arbre* racine = creationarbre("petite_data");
-
-    if (racine == NULL) {
-        printf("Impossible de charger le fichier ou arbre vide.\n");
-
-        return 1;
-    }
-
-    int annee, collision_id;
-
-    printf("Donne ton annee : ");
-    scanf("%d", &annee);
-
-    printf("Donne ton id : ");
-    scanf("%d", &collision_id);
-
-    long long cle = Creationdelacle(annee, collision_id);
-
-    Arbre* resultat = recherche(racine, cle);
-
-    if (resultat != NULL) {
-        printf("Collision trouvee !\n");
-    }
-    else {
-        printf("Collision non trouvee.\n");
-    }
-
-    libererArbre(racine);
-
-    return 0;
-}
