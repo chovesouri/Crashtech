@@ -256,5 +256,34 @@ Arbre* recherche(Arbre* a, long long e) {
         return recherche(a->fd, e);
     }
 }
+Arbre *chargerDonneesCrash(const char *nomFichier) {
+    char texte[256];
+    Ligne l;
+    int hauteur = 0;
+    Arbre *racine = NULL;
 
+    FILE *fichier = fopen(nomFichier, "r");
+
+    if (fichier == NULL) {
+      fprintf(stderr, "Erreur : impossible d'ouvrir le fichier %s", nomFichier);
+        exit(EXIT_FAILURE);
+    }
+
+   if (fgets(texte, 256, fichier) == NULL) { /*on fait tourner une fois fgets pour zapper la premiere ligne */
+        printf("Erreur : fichier vide ");
+        fclose(fichier);
+        return 0;
+    }
+
+
+   while( fgets(texte, sizeof texte, fichier) != NULL) {
+             if (analyserLigne(texte, &l) == 0 || l.annee < 2005 || l.annee > 2024) {
+            printf("Erreur : ligne invalide ");
+            fclose(fichier);
+            return 0;
+        }Victime(v, &l)
+       } 
+
+   fclose(fichier) ; return racine 
+}
 
