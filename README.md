@@ -3,7 +3,7 @@
 Programme en C qui permet d'observer des statistiques sur les accidents de la route
 survenus en France entre 2005 et 2024, à partir d'un fichier CSV de l'ONISR.
 
-Projet de pré-ING2 (CY Tech) - année 2026-2027.
+Projet de Préing2 (CY Tech) - année 2026-2027.
 
 **Auteurs :** Plume Peschet, Yoan Pachis, Ménélik Renaud--Mouriaux (trinôme : trinome_SUP_H)
 
