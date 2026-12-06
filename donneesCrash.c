@@ -260,30 +260,34 @@ Arbre *chargerDonneesCrash(const char *nomFichier) {
     char texte[256];
     Ligne l;
     int hauteur = 0;
+    int numeroLigne = 1;
     Arbre *racine = NULL;
 
     FILE *fichier = fopen(nomFichier, "r");
-
     if (fichier == NULL) {
-      fprintf(stderr, "Erreur : impossible d'ouvrir le fichier %s", nomFichier);
+        fprintf(stderr, "Erreur : impossible d'ouvrir le fichier %s\n", nomFichier);
         exit(EXIT_FAILURE);
     }
 
-   if (fgets(texte, 256, fichier) == NULL) { /*on fait tourner une fois fgets pour zapper la premiere ligne */
-        printf("Erreur : fichier vide ");
-        fclose(fichier);
-        return 0;
+    /* on saute la ligne d'en-tete */
+    if (fgets(texte, sizeof texte, fichier) == NULL) {
+        fprintf(stderr, "Erreur : fichier vide\n");
+        exit(EXIT_FAILURE);
     }
 
-
-   while( fgets(texte, sizeof texte, fichier) != NULL) {
-             if (analyserLigne(texte, &l) == 0 || l.annee < 2005 || l.annee > 2024) {
-            printf("Erreur : ligne invalide ");
-            fclose(fichier);
-            return 0;
-        }Victime(v, &l)
-       } 
-
-   fclose(fichier) ; return racine 
+    while (fgets(texte, sizeof texte, fichier) != NULL) {
+        numeroLigne++;
+   if (analyserLigne(texte, &l) == 0 || l.annee < 2005 || l.annee > 2024) {
+            fprintf(stderr, "Erreur : ligne %d invalide !", numeroLigne);
+            exit(EXIT_FAILURE);
+        }
+   long long cle = Creationdelacle(l.annee, l.collision_id);
+   racine = insertionAVL(racine, cle, &hauteur);
+   Arbre *noeud = recherche(racine, cle);
+   Vehicule *v = trouverOuAjouterVehicule(noeud, l.vehicule_id, l.but);
+        ajouterVictime(v, &l);
+    }
+  fclose(fichier);
+  return racine;
 }
 
