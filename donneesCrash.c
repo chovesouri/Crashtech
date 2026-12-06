@@ -1,25 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct victime {
-    unsigned char age, type, gravite, genre;
-    struct victime *suivant;
-} Victime;
 
-typedef struct vehicule {
-    int id;
-    signed char trajet;         
-    Victime *victimes;
-    struct vehicule *suivant;
-} Vehicule;
-
-typedef struct arbre {
-    long long cle;               
-    Vehicule *vehicules;
-    struct arbre *fg;
-    struct arbre *fd;
-    signed char equilibre;
-} Arbre;
 
 long long Creationdelacle(int annee, int collision_id) {
     return (long long)annee * 1000000000LL + collision_id;
