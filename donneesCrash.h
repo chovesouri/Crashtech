@@ -1,4 +1,6 @@
 #ifndef DONNEES_CRASH_H  
+#define DONNEES_CRASH_H
+
 #include "Lecture.h"
 typedef struct victime {
     unsigned char age, type, gravite, genre;
@@ -27,4 +29,4 @@ void libererArbre(Arbre* a);
 Arbre *chargerDonneesCrash(const char *nomFichier);
 void afficherAccident(const Arbre *noeud);
 
-#define DONNEES_CRASH_H
+#endif
