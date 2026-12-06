@@ -191,47 +191,43 @@ int main(){
 		printf("ouverture fichier impossible\n");
 		exit(1);
 	}
-// les données sont séparé par des points virgule donc faut faire un fgets jusqu'à tombé sur la colonne qu'on veut.
-	
-	char ligne[Max_Ligne];
-    	int num_ligne = 0;
 
-    	while (fgets(ligne, sizeof ligne, f)) {
-        	ligne[strcspn(ligne, "\r\n")] = '\0';   // retire le saut de ligne
-
-        	char *reste = ligne;
-        	char *champ;
-        	int col = 0;
-
-        	while ((champ = strsep(&reste, ";")) != NULL) {
-        	
-        		// on doit récupérer le contenue des cases (&reste)
-            		printf("ligne %d, col %d : %s\n", num_ligne, col, champ);
-            		// Pour un nombre : double x = strtod(champ, NULL);
-            		col++;
-        	}
-        	num_ligne++;
-    	}
-        
-    
-    int annee;
+	int annee;
     int type;
     int genre;
     int birth;
     Age_data AgeData;
     ChainAge* CAge;
-    while( f != EOF){
-        // recupération des données
-        annee =  ;
-        type =   ;
-        genre =  ;
-        birth =  ;
+
+	char ligne[Max_Ligne];
+    fgets(ligne, sizeof(ligne), f);
+
+    while (fgets(ligne, sizeof(ligne), f) != NULL) {
+        ligne[strcspn(ligne, "\r\n")] = '\0';
+
+        int col = 1;
+        char *token = strtok(ligne, ";");
+        while (token != NULL) {
+            if (col == 1){
+                annee = *token;
+            } 
+            else if (col == 5){
+                type = *token;
+            } 
+            else if (col == 7){
+                genre = *token;
+            } 
+            else if (col == 8){
+                birth = *token;
+            } 
+            
+            col++;
+            token = strtok(NULL, ";");
+        }
         AgeData = initialisation(AgeData, birth, annee, type, genre);
         CAge = ajout_Fin(CAge, AgeData);
-        
     }
-
-    	
+    
     //demander à l'utilisateur ce qu'il veut voir comme stat
     ChainonData* StatAge;
     int fin;
