@@ -23,7 +23,7 @@ Vehicule *trouverOuAjouterVehicule(Arbre *noeud, int id, int trajet){
     Vehicule *nouveau = (Vehicule *)malloc(sizeof(Vehicule));
     if (nouveau == NULL) {
         fprintf(stderr,"Erreur d'allocation mémoire pour le véhicule");
-        exit(EXIT_FAILURE)
+        exit(EXIT_FAILURE);
     }
    
     nouveau->id = id;
