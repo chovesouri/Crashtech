@@ -278,7 +278,7 @@ Arbre *chargerDonneesCrash(const char *nomFichier) {
     while (fgets(texte, sizeof texte, fichier) != NULL) {
         numeroLigne++;
    if (analyserLigne(texte, &l) == 0 || l.annee < 2005 || l.annee > 2024) {
-            fprintf(stderr, "Erreur : ligne %d invalide !", numeroLigne);
+            fprintf(stderr, "Erreur : ligne %d invalide ", numeroLigne);
             exit(EXIT_FAILURE);
         }
    long long cle = Creationdelacle(l.annee, l.collision_id);
