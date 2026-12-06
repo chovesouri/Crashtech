@@ -27,7 +27,15 @@ Vehicule *trouverOuAjouterVehicule(Arbre *noeud, int id, int trajet){
     }
    
     nouveau->id = id;
+    if(trajet < 1){
+    nouveau->trajet = 0;
+    }
+    if(trajet > 6){
+    nouveau->trajet = 6;
+    }
+    else{
     nouveau->trajet = trajet;
+    }
     nouveau->victimes = NULL;
 
    
