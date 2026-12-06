@@ -43,10 +43,15 @@ int main(int argc, char *argv[]) {
             printf("=====================================\n");
             printf("Entrez l'annee a consulter (2005-2024) [0 pour quitter] : ");
 
-            if (scanf("%d", &annee) != 1) {
-                printf("Saisie invalide.\n");
-                while (getchar() != '\n'); // Vider le buffer
-                continue;
+          
+            if (scanf("%d", &annee) != 1) {      
+               if (feof(stdin)) {
+               break;                        
+               }
+            printf("Saisie invalide.\n");
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF);
+            continue;
             }
 
             if (annee >= 2005 && annee <= 2024) {
@@ -91,11 +96,16 @@ int main(int argc, char *argv[]) {
             printf("=====================================\n");
             printf("Entrez l'annee (ex: 2005) et l'ID d'accident (ex: 1) [0 0 pour quitter] : ");
 
-            if (scanf("%d %d", &annee, &collision_id) != 2) {
-                printf("Saisie invalide.\n");
-                while (getchar() != '\n'); // Vider le buffer
-                continue;
+          if (scanf("%d %d", &annee, &collision_id) != 2) {     
+               if (feof(stdin)) {
+               break;                        
+               }
+            printf("Saisie invalide.\n");
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF);
+            continue;
             }
+
 
             if (annee == 0 && collision_id == 0) {
                 continuer = 0;
