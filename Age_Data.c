@@ -50,139 +50,33 @@ ChainAge* creerChaine(ChainonData* a){//crée un chainon contenant les chainons 
 return c;
 }
 
-ChainAge* ajout_Fin(ChainAge* f, Age_data a){// une chaine par age
-	if (f == NULL){
-	    return c = creation_chainon(a);
-	}
-    c = creation_chainon(a);
-	ChainAge* p = f;
-	while (p != NULL){
-		if (p->elmt->elm.age == a.age){
-			while(p->elmt->suiv != NULL){
-				p->elmt = p->elmt->suiv;
-			}
-			p->elmt->suiv = c;
-			return f;
-		}
-		else{
-			p = p->suivt;
-		}
-	}
-	p->suiv = creerChaine(c);
-return f;
+ChainAge* ajout_Fin(ChainAge* f, Age_data a){
+    ChainonData* c = creation_chainon(a);
+    if (f == NULL) return creerChaine(c);
+
+    ChainAge* p = f;
+    while (p->elmt->elm.age != a.age && p->suivt != NULL) {
+        p = p->suivt;
+    }
+    if (p->elmt->elm.age == a.age) {
+        ChainonData* q = p->elmt;
+        while (q->suiv != NULL) q = q->suiv;
+        q->suiv = c;
+    } else {
+        p->suivt = creerChaine(c);
+    }
+    return f;
 }
 
-ChainonData* stat_femme(ChainonData* a){
-	if(a == NULL){
-		exit(1);
-	}
-	creerChaine c;
-	ChainonData* p = a;
-	while(p->suiv != NULL){
-		if(p->elm->genre == 2){
-			c = creation_chainon(p->elm);
-		}
-		p = p->suiv;
-	}
-return c;
+float pourcentage(ChainonData* p, int type, int genre){
+    int n = 0, total = 0;
+    for (; p != NULL; p = p->suiv) {
+        int g = (p->elm.genre == 1 || p->elm.genre == 2) ? p->elm.genre : 3;
+        if ((type == 0 || p->elm.type == type) && (genre == 0 || g == genre)) n++;
+        total++;
+    }
+    return total ? 100.0f * n / total : 0;
 }
-
-ChainonData* stat_homme(ChainonData* a){
-	if(a == NULL){
-		exit(1);
-	}
-	creerChaine c;
-	ChainonData* p = a;
-	while(p->suiv != NULL){
-		if(p->elm->genre == 1){
-			c = creation_chainon(p->elm);
-		}
-		p = p->suiv;
-	}
-return c;
-}
-
-ChainonData* stat_nr(ChainonData* a){
-	if(a == NULL){
-		exit(1);
-	}
-	creerChaine c;
-	ChainonData* p = a;
-	while(p->suiv != NULL){
-		if((p->elm->genre != 1) && (p->elm->genre != 2)){
-			c = creation_chainon(p->elm);
-		}
-		p = p->suiv;
-	}
-return c;
-}
-
-ChainonData* stat_conducteur(ChainonData* a){
-	if(a == NULL){
-		exit(1);
-	}
-	creerChaine c;
-	ChainonData* p = a;
-	while(p->suiv != NULL){
-		if(p->elm->type == 1){
-			c = creation_chainon(p->elm);
-		}
-		p = p->suiv;
-	}
-	statc = (con/i)*100;
-return c;
-}
-
-ChainonData* stat_passager(ChainonData* a){
-	if(a == NULL){
-		exit(1);
-	}
-	creerChaine c;
-	ChainonData* p = a;
-	while(p->suiv != NULL){
-		if(p->elm->type == 2){
-			c = creation_chainon(p->elm);
-		}
-		p = p->suiv;
-	}
-return c;
-}
-
-ChainonData* stat_pieton(ChainonData* a){
-	if(a == NULL){
-		exit(1);
-	}
-	creerChaine c;
-	ChainonData* p = a;
-	while(p->suiv != NULL){
-		if(p->elm->type == 3){
-			c = creation_chainon(p->elm);
-		}
-		p = p->suiv;
-	}
-return c;
-}
-
-float stat(ChainonData* rech, ChainonData* orig){// chaine de la stat par rapport à la chaine d'origine
-	if((orig == NULL)||(rech == NULL)){
-		return 0;
-	}
-	int i = 0;
-	int j = 0;
-	ChainonData* pr = rech;
-	ChainonData* po = orig;
-	while(pr->suiv != NULL){
-		i++;
-		pr = pr->suiv;
-	}
-	while(po->suiv != NULL){
-		j++;
-		po = po->suiv;
-	}
-	int st = i/j*100 // nombre de personne qui correspondent aux critère qu'on veut / nombre total par age * 100
-return st;
-}
-
 
 int main(){
 	FILE* f = NULL;
@@ -197,7 +91,7 @@ int main(){
     int genre;
     int birth;
     Age_data AgeData;
-    ChainAge* CAge;
+    ChainAge* CAge = NULL;
 
 	char ligne[Max_Ligne];
     fgets(ligne, sizeof(ligne), f);
@@ -209,18 +103,17 @@ int main(){
         char *token = strtok(ligne, ";");
         while (token != NULL) {
             if (col == 1){
-                annee = *token;
-            } 
-            else if (col == 5){
-                type = *token;
-            } 
+   		 annee = atoi(token);
+	    }
+	    else if (col == 5){
+    		type = atoi(token);
+	    }
             else if (col == 7){
-                genre = *token;
-            } 
+    		genre = atoi(token);
+            }
             else if (col == 8){
-                birth = *token;
-            } 
-            
+    		birth = atoi(token);
+            }
             col++;
             token = strtok(NULL, ";");
         }
@@ -238,63 +131,36 @@ int main(){
     int toug;
     int fhn; // femme homme ou non-ref
     int comp;
-    ChainonData* Fem;
-    ChainonData* Hom;
-    ChainonData* Non_ref;
-    ChainonData* Cond;
-    ChainonData* Pass;
-    ChainonData* Piet;
-
-    ChainonData* CoFe;
-    ChainonData* CoHo;
-    ChainonData* CoNr;
-    ChainonData* PaFe;
-    ChainonData* PaHo;
-    ChainonData* PaNr;
-    ChainonData* PiFe;
-    ChainonData* PiHo;
-    ChainonData* PiNr;
+    ChainAge* pa;
     do{
-		do{
-            printf("De quel âge souhaitez vous voir les statistiques?\n");
+	do{
+   	    printf("De quel âge souhaitez vous voir les statistiques?\n");
             scanf("%d", &val);
-            ChainAge* pa = CAge
-            while (pa != NULL){
-                if (pa->elmt->elm.age == val){
-                    StatAge = pa->elmt;
-                }
-                else{
-                    pa = pa->suivt;
-                }
+    	    pa = CAge;
+    	    while (pa != NULL && pa->elmt->elm.age != val){
+    	    	pa = pa->suivt;
+    	    }
+            if (pa == NULL){
+            	printf("Pas de statistique pour cet age\n");
             }
-            if((pa->elmt->elm.age != val) && (pa->suivt == NULL)){
-                printf("Nous n'avons pas de statistique pour cette age, veuillez en choisir un autre\n");
-            }
-            free(pa);
-		}while((pa->elmt->elm.age != val) && (pa->suivt == NULL));
+        }while (pa == NULL);
+        StatAge = pa->elmt;
 		// calcul toute les stat
-        Fem = stat_femme(StatAge);
-        float sfe = stat(Fem, StatAge);
-        Hom = stat_homme(StatAge);
-        float sho = stat(Hom, StatAge);
-        Non_ref = stat_nr(StatAge);
-        float snr = stat(Non_ref, StatAge);
+	float sho = pourcentage(StatAge, 0, 1);
+	float sfe = pourcentage(StatAge, 0, 2);
+	float snr = pourcentage(StatAge, 0, 3);
+	float sco = pourcentage(StatAge, 1, 0);
+	float spa = pourcentage(StatAge, 2, 0);
+	float spe = pourcentage(StatAge, 3, 0);
 
-        Cond = stat_conducteur(StatAge);
-        float sco = stat(Cond, StatAge);
-        Pass = stat_passager(StatAge);
-        float spa = stat(Pass, StatAge);
-        Piet = stat_pieton(StatAge);
-        float spe = stat(Piet, StatAge);
-
-		printf("souhaitez-vous voir les statistiques du type ou du genre des usagers ?\n");
+		printf("souhaitez-vous voir les statistiques du type, du genre ou une composition des informations des usagers ?\n");
 		do{
-			printf("Tapez 1 pour le type et 2 pour le genre\n");	
+			printf("Tapez 1 pour le type, 2 pour le genre, 3 pour une composition\n");	
 			scanf("%d", &tg);
-			if ((tg != 1) && (tg != 2)){
+			if (((tg != 1) && (tg != 2)) && (tg != 3)){
 				printf("Entrer une des valeurs demandé\n");
 			}
-		}while((tg != 1) && (tg != 2));
+		}while(((tg != 1) && (tg != 2)) && (tg != 3));
 		
 		if (tg == 1){ //type
 			printf("Voulez vous voir les statistique de tous les types d'usagers ?\n0 : Oui    1 : Non\n");
@@ -303,7 +169,7 @@ int main(){
 				if ((tout != 0) && (tout != 1)){
 					printf("Entrer une des valeurs demandé\n");
 				}
-			}while(((tout != 0) && (tout != 1));
+			}while((tout != 0) && (tout != 1));
 			if (tout == 0){
 				printf("Parmis les personnes accidentés de %d ans :\n", val);
                 printf("%f pourcents sont des conducteurs\n", sco);
@@ -319,7 +185,7 @@ int main(){
 						printf("Entrer une des valeurs demandé\n");
 					}	
 				}while(((cpp != 1) && (cpp != 2)) && (cpp != 3));
-                printf("Parmis les personnes accidentés de %d ans, ", val);
+                printf("Parmis les personnes accidentés de %d ans : \n", val);
 				if (cpp == 1){
 					printf("%f pourcents sont des conducteurs\n", sco);
 				}
@@ -329,7 +195,7 @@ int main(){
 				else{
 					printf("%f pourcents sont des pietons\n", spe);
 				}
-			}
+			};
 		}
 		if (tg == 2){ //genre
 			printf("Voulez vous voir les statistique pour chacun des genre ?\n0 : Oui    1 : Non\n");
@@ -338,7 +204,7 @@ int main(){
 				if ((toug != 0) && (toug != 1)){
 					printf("Entrer une des valeurs demandé\n");
 				}
-			}while(((toug != 0) && (toug != 1));
+			}while((toug != 0) && (toug != 1));
 			if (toug == 0){
 				printf("Parmis les personnes accidentés de %d ans :\n", val);
                 printf("%f pourcents sont des femmes\n", sfe);
@@ -364,78 +230,53 @@ int main(){
 				else{
 					printf("%f pourcents n'ont pas référencés leur genre\n", snr);
 				}
-			}
+			};
 		}
-		printf("souhaitez-vous voir une composition de statistiques ?\n0 : Oui    1 : Non\n");
-		do{	
-			scanf("%d", &comp);
-			if ((comp != 0) && (comp != 1)){
-				printf("Entrer une des valeurs demandé\n");
-			}
-		}while((comp != 1) && (comp != 0));
-		printf("Dequels type d'usagers voulez-vous les statistiques ?\n");
-		do{
-			printf("Entrer 1 pour les conducteurs, 2 pour les passagers et 3 pour les pietons\n");
-			scanf("%d", &cpp);
-			if (((cpp != 1) && (cpp != 2)) && (cpp != 3)){
-				printf("Entrer une des valeurs demandé\n");
-			}	
-		}while(((cpp != 1) && (cpp != 2)) && (cpp != 3));
-		printf("Dequels genre voulez-vous les statistiques ?\n");
-		do{
-			printf("Entrer 1 pour les femmes, 2 pour les hommes et 3 pour ceux non-référencés\n");
-			scanf("%d", &fhn);
-			if (((fhn != 1) && (fhn != 2)) && (fhn != 3)){
-				printf("Entrer une des valeurs demandé\n");
-			}	
-		}while(((fhn != 1) && (fhn != 2)) && (fhn != 3));
-        printf("Parmis les personnes accidentés de %d ans :\n", val);
-    
-		if ((cpp == 1) && (fhn == 1)){
-			CoFe = stat_conducteur(Fem);
-            float sCF =  stat(CoFe, StatAge);
-            printf("%f pourcents sont des femmes qui conduisaient\n", sCF);
-		}
-		else if ((cpp == 1) && (fhn == 2)){
-			CoHo = stat_conducteur(Hom);
-            float sCH = stat(CoHo, StatAge);
-            printf("%f pourcents sont des hommes qui conduisaient\n", sCF) ;
-		}
-		else if ((cpp == 1) && (fhn == 3)){
-			CoNr = stat_conducteur(Non_ref);
-            float sCN = stat(CoNr, StatAge);
-            printf("%f pourcents n'ont pas leurs genre référencés et conduisait\n", sCN);
-		}
-		else if ((cpp == 2) && (fhn == 1)){
-			PaFe = stat_passager(Fem);
-            float sPaF = stat(PaFe, StatAge);
-            printf("%f pourcents sont des femmes qui etait passagères d'une voiture\n", sPaF);
-		}
-		else if ((cpp == 2) && (fhn == 2)){
-			PaHo = stat_passager(Hom);
-            float sPaH = stat(Paho, StatAge);
-            printf("%f pourcents sont des hommes qui etait passages d'une voiture\n", sPaH);
-		}
-		else if ((cpp == 2) && (fhn == 3)){
-			PaNr = stat_passager(Non_ref);
-            float sPaN = stat(PaNr, StatAge);
-            printf("%f pourcents n'ont pas leurs genre référencés et etait passages d'une voiture\n", sPaN);
-		}
-		else if ((cpp == 3) && (fhn == 1)){
-			PiFe = stat_pieton(Fem);
-            float sPiF = stat(PiFe, StatAge);
-            printf("%f pourcents sont des femmes qui etait pietonnes\n", sPiF);
-		}
-		else if ((cpp == 3) && (fhn == 2)){
-			PiHo = stat_pieton(Hom);
-            float sPiH = stat(PiHo, StatAge);
-            printf("%f pourcents sont des hommes qui etait pietons\n", sPiH);
-		}
-		else if ((cpp == 3) && (fhn == 3)){
-			PiNr = stat_pieton(Non_ref);
-            float sPiN = stat(PiNr, StatAge);
-            printf("%f pourcents n'ont pas leurs genre référencés et etait pietons\n", sPiN);
-            
+		if (tg == 3){
+    			printf("Dequels type d'usagers voulez-vous les statistiques ?\n");
+    			do{
+        			printf("Entrer 1 pour les conducteurs, 2 pour les passagers et 3 pour les pietons\n");
+        			scanf("%d", &cpp);
+        			if ((cpp < 1) || (cpp > 3)){
+           				printf("Entrer une des valeurs demandé\n");
+        			}
+    			}while((cpp < 1) || (cpp > 3));
+    			printf("Dequels genre voulez-vous les statistiques ?\n");
+    			do{
+        			printf("Entrer 1 pour les femmes, 2 pour les hommes et 3 pour ceux non-référencés\n");
+        			scanf("%d", &fhn);
+       				if ((fhn < 1) || (fhn > 3)){
+            				printf("Entrer une des valeurs demandé\n");
+        			}
+    			}while((fhn < 1) || (fhn > 3));
+    			printf("Parmis les personnes accidentés de %d ans :\n", val);
+    			if ((cpp == 1) && (fhn == 1)){
+        			printf("%f pourcents sont des femmes qui conduisaient\n", pourcentage(StatAge, 1, 2));
+    			}
+    			else if ((cpp == 1) && (fhn == 2)){
+        			printf("%f pourcents sont des hommes qui conduisaient\n", pourcentage(StatAge, 1, 1));
+    			}
+    			else if ((cpp == 1) && (fhn == 3)){
+        			printf("%f pourcents n'ont pas leurs genre référencés et conduisait\n", pourcentage(StatAge, 1, 3));
+    			}
+    			else if ((cpp == 2) && (fhn == 1)){
+       				printf("%f pourcents sont des femmes qui etait passagères d'une voiture\n", pourcentage(StatAge, 2, 2));
+    			}
+    			else if ((cpp == 2) && (fhn == 2)){
+        			printf("%f pourcents sont des hommes qui etait passages d'une voiture\n", pourcentage(StatAge, 2, 1));
+    			}
+    			else if ((cpp == 2) && (fhn == 3)){
+        			printf("%f pourcents n'ont pas leurs genre référencés et etait passages d'une voiture\n", pourcentage(StatAge, 2, 3));
+    			}
+    			else if ((cpp == 3) && (fhn == 1)){
+        			printf("%f pourcents sont des femmes qui etait pietonnes\n", pourcentage(StatAge, 3, 2));
+    			}
+    			else if ((cpp == 3) && (fhn == 2)){
+        			printf("%f pourcents sont des hommes qui etait pietons\n", pourcentage(StatAge, 3, 1));
+    			}
+    			else{
+        			printf("%f pourcents n'ont pas leurs genre référencés et etait pietons\n", pourcentage(StatAge, 3, 3));
+    			}
 		}
         printf("Souhaitez vous voir une autres statistiques ?\n0 : Oui    1 : Non\n");
         do{	
