@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "Lecture.h"
 
+/*Decoupe une ligne du fichier en 9 critere*/
 int analyserLigne(const char *texte, Ligne *a) {
     int nb;
 
