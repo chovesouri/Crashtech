@@ -19,20 +19,20 @@ typedef struct chainAge{// chaine de la chaine des données
 	struct chainAge* suivt;
 }ChainAge;
 
-Age_data initialisation(Age_data a, int naissance, int mort, int type, int genre){
+Age_data initialisation(Age_data a, int naissance, int mort, int type, int genre);
 
-ChainonData* creation_chainon(Age_data a){
+ChainonData* creation_chainon(Age_data a);
 
-ChainAge* creerChaine(ChainonData* a){
+ChainAge* creerChaine(ChainonData* a);
 
-ChainAge* ajout_Fin(ChainAge* f, Age_data a){
+ChainAge* ajout_Fin(ChainAge* f, Age_data a);
 
-float pourcentage(ChainonData* p, int type, int genre){
+float pourcentage(ChainonData* p, int type, int genre);
 
-ChainAge* LectureDonnee(const char * nomFichier, ChainAge* a){
+ChainAge* LectureDonnee(const char * nomFichier, ChainAge* a);
 
-int lire_entier(void){
+int lire_entier(void);
 
-void liberer(ChainAge* a){
+void liberer(ChainAge* a);
 
 #endif
