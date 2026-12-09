@@ -3,6 +3,7 @@
 #include "Lecture.h"
 #include "donneesCrash.h"
 
+/* creation d'une cle */ 
 long long Creationdelacle(int annee, int collision_id) {
     return (long long)annee * 1000000000LL + collision_id;
 }
