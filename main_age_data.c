@@ -2,47 +2,10 @@ int main(){
 	printf("\n=====================================\n");
         printf("         MENU 3 - CRASH_DATA\n");
         printf("=====================================\n");
-	FILE* f = NULL;
-	f = fopen("petite_data.csv", "r");
-	if (f == NULL){
-		printf("ouverture fichier impossible\n");
-		exit(1);
-	}
 
-	int annee;
-    int type;
-    int genre;
-    int naissance;
-    Age_data AgeData;
     ChainAge* CAge = NULL;
-
-	char ligne[Max_Ligne];
-    fgets(ligne, sizeof(ligne), f);
-
-    while (fgets(ligne, sizeof(ligne), f) != NULL) {
-        ligne[strcspn(ligne, "\r\n")] = '\0';
-
-        int col = 1;
-        char *token = strtok(ligne, ";");
-        while (token != NULL) {
-            if (col == 1){
-   		 annee = atoi(token);
-	    }
-	    else if (col == 5){
-    		type = atoi(token);
-	    }
-            else if (col == 7){
-    		genre = atoi(token);
-            }
-            else if (col == 8){
-    		naissance = atoi(token);
-            }
-            col++;
-            token = strtok(NULL, ";");
-        }
-        AgeData = initialisation(AgeData, naissance, annee, type, genre);
-        CAge = ajout_Fin(CAge, AgeData);
-    }
+    
+    CAge = LectureDonnee("petite_data.csv", CAge);
     
     //demander à l'utilisateur ce qu'il veut voir comme stat
     ChainonData* StatAge;
@@ -58,7 +21,7 @@ int main(){
     do{
 	do{
    	    printf("De quel âge souhaitez vous voir les statistiques?\n");
-            scanf("%d", &val);
+            val = lire_entier();
     	    pa = CAge;
     	    while (pa != NULL && pa->elmt->elm.age != val){
     	    	pa = pa->suivt;
@@ -79,7 +42,7 @@ int main(){
 		printf("souhaitez-vous voir les statistiques du type, du genre ou une composition des informations des usagers ?\n");
 		do{
 			printf("Tapez 1 pour le type, 2 pour le genre, 3 pour une composition\n");	
-			scanf("%d", &tg);
+			tg = lire_entier();
 			if (((tg != 1) && (tg != 2)) && (tg != 3)){
 				printf("Entrer une des valeurs demandé\n");
 			}
@@ -88,7 +51,7 @@ int main(){
 		if (tg == 1){ //type
 			printf("Voulez vous voir les statistique de tous les types d'usagers ?\n0 : Oui    1 : Non\n");
 			do{
-				scanf("%d", &tout);
+				tout = lire_entier();
 				if ((tout != 0) && (tout != 1)){
 					printf("Entrer une des valeurs demandé\n");
 				}
@@ -103,7 +66,7 @@ int main(){
 				printf("Dequels type d'usagers voulez-vous les statistiques ?\n");
 				do{
 					printf("Entrer 1 pour les conducteurs, 2 pour les passagers et 3 pour les pietons\n");
-					scanf("%d", &cpp);
+					cpp = lire_entier();
 					if (((cpp != 1) && (cpp != 2)) && (cpp != 3)){
 						printf("Entrer une des valeurs demandé\n");
 					}	
@@ -123,7 +86,7 @@ int main(){
 		if (tg == 2){ //genre
 			printf("Voulez vous voir les statistique pour chacun des genre ?\n0 : Oui    1 : Non\n");
 			do{
-				scanf("%d", &toug);
+				toug = lire_entier();
 				if ((toug != 0) && (toug != 1)){
 					printf("Entrer une des valeurs demandé\n");
 				}
@@ -138,7 +101,7 @@ int main(){
 				printf("Dequels genre voulez-vous les statistiques ?\n");
 				do{
 					printf("Entrer 1 pour les femmes, 2 pour les hommes et 3 pour ceux non-référencés\n");
-					scanf("%d", &fhn);
+					fhn = lire_entier();
 					if (((fhn != 1) && (fhn != 2)) && (fhn != 3)){
 						printf("Entrer une des valeurs demandé\n");
 					}	
@@ -159,7 +122,7 @@ int main(){
     			printf("Dequels type d'usagers voulez-vous les statistiques ?\n");
     			do{
         			printf("Entrer 1 pour les conducteurs, 2 pour les passagers et 3 pour les pietons\n");
-        			scanf("%d", &cpp);
+        			cpp = lire_entier();
         			if ((cpp < 1) || (cpp > 3)){
            				printf("Entrer une des valeurs demandé\n");
         			}
@@ -167,7 +130,7 @@ int main(){
     			printf("Dequels genre voulez-vous les statistiques ?\n");
     			do{
         			printf("Entrer 1 pour les femmes, 2 pour les hommes et 3 pour ceux non-référencés\n");
-        			scanf("%d", &fhn);
+        			fhn = lire_entier();
        				if ((fhn < 1) || (fhn > 3)){
             				printf("Entrer une des valeurs demandé\n");
         			}
@@ -203,16 +166,14 @@ int main(){
 		}
         printf("Souhaitez vous voir une autres statistiques ?\n0 : Oui    1 : Non\n");
         do{	
-			scanf("%d", &fin);
+			fin = lire_entier();
 			if ((fin != 0) && (fin != 1)){
 				printf("Entrer une des valeurs demandé\n");
 			}
 		}while((fin != 1) && (fin != 0));
     }while(fin != 1);
 	printf("Au plaisir d'avoir pu vous aider ! Bonne journée\n");
-	fclose(f);
-	free (CAge);
-	free(StatAge);
-	free(pa);
+	
+	liberer(CAge);
 return 0;
 }
