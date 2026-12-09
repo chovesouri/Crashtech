@@ -50,6 +50,23 @@ On peut consulter autant d'années que l'on souhaite. Saisir `0` pour quitter.
 
 
 
+
+
+
+
+Mode CRASH_DATA
+
+Le programme charge tous les accidents dans un arbre AVL, puis demande l'année et
+l'identifiant (`collision_id`) d'un accident, séparés par un espace :
+
+```
+Entrez l'annee (ex: 2005) et l'ID d'accident (ex: 1) [0 0 pour quitter] : 2005 1
+```
+
+Il affiche alors les véhicules impliqués (identifiant et motif du trajet) et, pour chacun,
+ses victimes (âge, genre, type d'usager et gravité). Si aucun accident ne correspond,
+le programme l'indique. Saisir `0 0` pour quitter.
+
 Format du fichier de données
 
 Fichier CSV, colonnes séparées par des points-virgules, **une ligne par victime**,
@@ -70,23 +87,7 @@ year;collision_id;vehicle_id;location;user_type;severity;gender;birth_year;purpo
 | `severity`     | 1 indemne, 2 tué, 3 blessé grave, 4 blessé léger           |
 | `gender`       | 1 masculin, 2 féminin, autre si non relevé                 |
 | `birth_year`   | année de naissance                                         |
-| `purpose`      | motif du trajet (0/-1 non renseigné, 1 à 5 motifs, 6+ autres) |
-
-
-
-Mode CRASH_DATA
-
-Le programme charge tous les accidents dans un arbre AVL, puis demande l'année et
-l'identifiant (`collision_id`) d'un accident, séparés par un espace :
-
-```
-Entrez l'annee (ex: 2005) et l'ID d'accident (ex: 1) [0 0 pour quitter] : 2005 1
-```
-
-Il affiche alors les véhicules impliqués (identifiant et motif du trajet) et, pour chacun,
-ses victimes (âge, genre, type d'usager et gravité). Si aucun accident ne correspond,
-le programme l'indique. Saisir `0 0` pour quitter.
-
+| `purpose`      | motif du trajet (0/-1 non renseigné, 1 à 5 motifs, 6+ autres) |s
 
 LIMITATIONS CONNUES 
 - `vehicle_id` doit être un nombre entier.
