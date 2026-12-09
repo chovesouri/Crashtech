@@ -1,6 +1,7 @@
 #include<stdio.h>
 #include<string.h>
 #include<stdlib.h>
+#include "Age_Data.h"
 
 typedef struct age_data{
 	int age;//mort-naissance
