@@ -18,7 +18,7 @@ typedef struct chainAge{// chaine de la chaine des données
 	struct chainAge* suivt;
 }ChainAge;
 
-#define Max_Ligne 100 // le maximum de charactère qu'une ligne peu contenir
+#define Max_Ligne 100 
 
 Age_data initialisation(Age_data a, int naissance, int mort, int type, int genre){
 	a.age = mort-naissance;
