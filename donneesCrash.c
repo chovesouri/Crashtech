@@ -7,6 +7,7 @@ long long Creationdelacle(int annee, int collision_id) {
     return (long long)annee * 1000000000LL + collision_id;
 }
 
+/* cherche vehicule, le renvoie s'il existe, le crée s'il n'existe pas*/
 Vehicule *trouverOuAjouterVehicule(Arbre *noeud, int id, int trajet){
     if (noeud == NULL) {
         return NULL;
@@ -43,6 +44,8 @@ Vehicule *trouverOuAjouterVehicule(Arbre *noeud, int id, int trajet){
     return nouveau;
 
 }
+
+/*ajoute victime a la liste des victimes d'un vehicule*/
 void ajouterVictime(Vehicule *v, const Ligne *l) {
     if (v == NULL || l == NULL) {
         return;
@@ -241,7 +244,7 @@ while (v != NULL) {
     }
 }
 
-
+/*recherche un accident*/
 Arbre* recherche(Arbre* a, long long e) {
     if (a == NULL) {
         return NULL;
@@ -257,6 +260,7 @@ Arbre* recherche(Arbre* a, long long e) {
     }
 }
 
+/*lecture du fichier, creation de l'AVL*/
 Arbre *chargerDonneesCrash(const char *nomFichier) {
     char texte[256];
     Ligne l;
