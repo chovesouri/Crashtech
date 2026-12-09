@@ -44,19 +44,6 @@ Pour l'année choisie, le programme affiche :
 
 On peut consulter autant d'années que l'on souhaite. Saisir `0` pour quitter.
 
-Mode CRASH_DATA
-
-Le programme charge tous les accidents dans un arbre AVL, puis demande l'année et
-l'identifiant (`collision_id`) d'un accident, séparés par un espace :
-
-```
-Entrez l'annee (ex: 2005) et l'ID d'accident (ex: 1) [0 0 pour quitter] : 2005 1
-```
-
-Il affiche alors les véhicules impliqués (identifiant et motif du trajet) et, pour chacun,
-ses victimes (âge, genre, type d'usager et gravité). Si aucun accident ne correspond,
-le programme l'indique. Saisir `0 0` pour quitter.
-
  Mode AGE_DATA
 
 
@@ -87,6 +74,18 @@ year;collision_id;vehicle_id;location;user_type;severity;gender;birth_year;purpo
 
 
 
+Mode CRASH_DATA
+
+Le programme charge tous les accidents dans un arbre AVL, puis demande l'année et
+l'identifiant (`collision_id`) d'un accident, séparés par un espace :
+
+```
+Entrez l'annee (ex: 2005) et l'ID d'accident (ex: 1) [0 0 pour quitter] : 2005 1
+```
+
+Il affiche alors les véhicules impliqués (identifiant et motif du trajet) et, pour chacun,
+ses victimes (âge, genre, type d'usager et gravité). Si aucun accident ne correspond,
+le programme l'indique. Saisir `0 0` pour quitter.
 
 
 LIMITATIONS CONNUES 
