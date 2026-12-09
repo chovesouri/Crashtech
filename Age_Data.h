@@ -1,7 +1,8 @@
 #ifndef AGE_DATA_H
 #define AGE_DATA_H
 
-#define Max_Ligne 100 
+#define Max_Ligne 500 
+
 typedef struct age_data{
 	int age;//mort-naissance
 	int type;
@@ -27,5 +28,11 @@ ChainAge* creerChaine(ChainonData* a){
 ChainAge* ajout_Fin(ChainAge* f, Age_data a){
 
 float pourcentage(ChainonData* p, int type, int genre){
+
+ChainAge* LectureDonnee(const char * nomFichier, ChainAge* a){
+
+int lire_entier(void){
+
+void liberer(ChainAge* a){
 
 #endif
