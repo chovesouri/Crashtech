@@ -5,7 +5,7 @@
 
 /* creation d'une cle */ 
 long long Creationdelacle(int annee, int collision_id) {
-    return (long long)annee * 1000000000LL + collision_id;
+    return (long long)annee * 1000000000 + collision_id;
 }
 
 /* cherche vehicule, le renvoie s'il existe, le crée s'il n'existe pas*/
@@ -16,7 +16,15 @@ Vehicule *trouverOuAjouterVehicule(Arbre *noeud, int id, int trajet){
   Vehicule *courant=noeud->vehicules;
     while(courant != NULL){
   
-    if(courant->id == id){
+        if(courant->id == id){
+        /* fichier melange : si le trajet n'etait pas renseigne, on prend celui de cette ligne */
+        if (courant->trajet == 0 && trajet >= 1) {
+            courant->trajet = trajet;
+
+              if (courant->trajet > 6) {
+               courant->trajet = 6;
+            }
+        }
         return courant;
     }
     courant = courant->suivant;
@@ -93,22 +101,54 @@ Arbre* creerArbre(long long cle) {
 
 
 int max2(int a, int b) {
-    return (a > b) ? a : b;
+    if (a > b)
+    {
+       return a;
+    }
+    else
+    {
+        return b;
+    }
 }
 
 
 int min2(int a, int b) {
-    return (a < b) ? a : b;
-}
+       if (a < b)
+    {
+       return a;
+    }
+    else
+    {
+       return b;
+    }
+  }
 
 
 int max3(int a, int b, int c) {
-    return max2(max2(a, b), c);
+   int max = max2(a, b);
+
+    if (c > max)
+    {
+        return c;
+    }
+    else
+    {
+       return max;
+    }
 }
 
 
 int min3(int a, int b, int c) {
-    return min2(min2(a, b), c);
+    int min = min2(a, b);
+
+    if (c < min)
+    {
+        return c;
+    }
+    else
+    {
+       return min;
+    }
 }
 
 
@@ -341,12 +381,11 @@ void afficherAccident(const Arbre *noeud) {
     }
 
     printf("\n===== Accident %lld / %lld =====\n",
-           noeud->cle / 1000000000LL, noeud->cle % 1000000000LL);
+           noeud->cle / 1000000000, noeud->cle % 1000000000);
 
     const Vehicule *v = noeud->vehicules;
     while (v != NULL) {
         printf("\nVehicule %d - trajet : %s\n", v->id, texteTrajet(v->trajet));
-
         const Victime *p = v->victimes;
         while (p != NULL) {
             if (p->age == 255) {
@@ -354,8 +393,7 @@ void afficherAccident(const Arbre *noeud) {
             } else {
                 printf("  - %d ans", p->age);
             }
-            printf(", %s, %s, %s\n", texteGenre(p->genre),
-                   texteType(p->type), texteGravite(p->gravite));
+            printf(", %s, %s, %s\n", texteGenre(p->genre), texteType(p->type), texteGravite(p->gravite));
             p = p->suivant;
         }
         v = v->suivant;
