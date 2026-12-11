@@ -278,7 +278,10 @@ int main(int argc, char *argv[]) {
                }
             printf("Saisie invalide.\n");
             int c;
-            while ((c = getchar()) != '\n' && c != EOF);
+            c = getchar();
+			while (c != '\n' && c != EOF) {
+   					 c = getchar();
+			}
             continue;
             }
 
