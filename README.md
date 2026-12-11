@@ -27,7 +27,7 @@ Le programme attend **deux arguments** : le mode de traitement, puis le fichier 
 |--------------|-------------------------|---------------------|
 | `YEAR_DATA`  | tableau statique        | terminé             |
 | `CRASH_DATA` | AVL + listes chaînées   | terminé             |
-| `AGE_DATA`   | liste chaînée           | _en cours / à compléter_ |
+| `AGE_DATA`   | liste chaînée           | terminé             |
 
 
 
