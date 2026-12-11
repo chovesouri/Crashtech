@@ -20,7 +20,7 @@ make clean    # supprime les fichiers .o et l'exécutable
 Le programme attend **deux arguments** : le mode de traitement, puis le fichier de données.
 
 
-./crashTech "MODE> <fichier.csv>
+./crashTech <MODE> <fichier.csv>
 
 
 | Mode         | Structure utilisée      | État                |
