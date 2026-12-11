@@ -54,6 +54,15 @@ typedef struct age_data{
 	int genre;
 }Age_data;
 
+typedef struct chainonData{// chaine des données
+	Age_data elm;
+	struct chainonData* suiv;
+}ChainonData;
+
+typedef struct chainAge{// chaine de la chaine des données
+	ChainonData* elmt;
+	struct chainAge* suivt;
+}ChainAge;
 ```
 Ce concept de « double chaine » permet à ce que chaque chainon de la chaine A correspondent à une chaine B d’un unique âge. Cela nous permettra d’obtenir une chaine B contenant tous les Age_Data d’un même âge. 
 Après initialisation des chaines, il sera possible a l’utilisateurs de demander trois sortes de statistique en fonction de l’âge : le type d’usagers, le genre et une composition des deux (exemple : la proportion de tel type étant de tel genre pour l’âge choisis)
