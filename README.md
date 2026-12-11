@@ -125,6 +125,4 @@ year;collision_id;vehicle_id;location;user_type;severity;gender;birth_year;purpo
 LIMITATIONS CONNUES 
 - la premiere ligne du csv doit être une ligne de présentation des colonnes
 - `vehicle_id` doit être un nombre entier.
-- Le comptage des accidents de `YEAR_DATA` suppose que les lignes d'un même accident
-  sont consécutives dans le fichier.
 - L'identifiant d'accident doit être inférieur à 1 000 000 000.
