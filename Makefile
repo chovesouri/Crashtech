@@ -6,8 +6,8 @@ CFLAGS = -Wall -Wextra -std=c99 -g
 LDFLAGS = 
 
 
-SRCS = main.c Lecture.c donneesAnnee.c donneesCrash.c
-HDRS = Lecture.h donneesAnnee.h donneesCrash.h
+SRCS = main.c Lecture.c donneesAnnee.c donneesCrash.c Age_Data.c
+HDRS = Lecture.h donneesAnnee.h donneesCrash.h Age_Data.h
 
 
 OBJS = $(SRCS:.c=.o)
