@@ -3,24 +3,6 @@
 #include<stdlib.h>
 #include "Age_Data.h"
 
-typedef struct age_data{
-	int age;//mort-naissance
-	int type;
-	int genre;
-}Age_data;
-
-typedef struct chainonData{// chaine des données
-	Age_data elm;
-	struct chainonData* suiv;
-}ChainonData;
-
-typedef struct chainAge{// chaine de la chaine des données
-	ChainonData* elmt;
-	struct chainAge* suivt;
-}ChainAge;
-
-#define Max_Ligne 500 // le maximum de charactère qu'une ligne peu contenir
-
 Age_data initialisation(Age_data a, int naissance, int mort, int type, int genre){
 	a.age = mort-naissance;
 	a.type = type;
@@ -60,9 +42,8 @@ ChainAge* ajout_Fin(ChainAge* f, Age_data a){
         p = p->suivt;
     }
     if (p->elmt->elm.age == a.age) {
-        ChainonData* q = p->elmt;
-        while (q->suiv != NULL) q = q->suiv;
-        q->suiv = c;
+        c->suiv = p->elmt;   /* insertion en tete : O(1) au lieu de parcourir la liste */
+        p->elmt = c;
     } else {
         p->suivt = creerChaine(c);
     }
@@ -115,8 +96,11 @@ ChainAge* LectureDonnee(const char * nomFichier, ChainAge* a){
                 col++;
                 token = strtok(NULL, ";");
             }
-            AgeData = initialisation(AgeData, naissance, annee, type, genre);
-            a = ajout_Fin(a, AgeData);
+            /*  age entre 0 et 130, sinon ligne ignoree */
+            if (annee - naissance >= 0 && annee - naissance <= 130) {
+                AgeData = initialisation(AgeData, naissance, annee, type, genre);
+                a = ajout_Fin(a, AgeData);
+            }
         }
         fclose(f);
 return a;
