@@ -45,12 +45,17 @@ Pour l'année choisie, le programme affiche :
 On peut consulter autant d'années que l'on souhaite. Saisir `0` pour quitter.
 
  Mode AGE_DATA
+La partie AGE_DATA crée une liste chainée (A) pointant sur une autre liste chainée(B) pointant elle-même vers une structure Age_Data qui prend en paramètre trois entier : l’âge (année de l’accident – année de naissance), le genre et le type d’usagers qui sont récupérées en parcourant le fichier .csv fournit. 
 
 
+Ce concept de « double chaine » permet à ce que chaque chainon de la chaine A correspondent à une chaine B d’un unique âge. Cela nous permettra d’obtenir une chaine B contenant tous les Age_Data d’un même âge. 
+Après initialisation des chaines, il sera possible a l’utilisateurs de demander trois sortes de statistique en fonction de l’âge : le type d’usagers, le genre et une composition des deux (exemple : la proportion de tel type étant de tel genre pour l’âge choisis)
+L’utilisateurs devra tout d’abord choisir l’âge pour lequel il veut les statistiques, si celui-ci n’est pas dans les données alors il devra en choisir un autre. 
 
-
-
-
+Suite à ça, il sera demandé à l’utilisateur, la sorte de statistique qu’il souhaite voir. 
+Si l’utilisateur choisit le genre ou le type d’usager, il sera possible d’afficher les pourcentages de toutes les types/genres (selon le choix) ou bien de spécifier quel type/genre l’intéresse.
+Pour la composition de statistique l’utilisateur devra spécifier le typer et le genre qui l’intéresse.
+Après avoir obtenue la statistique demandé, l’utilisateur peut demander à voir une autre statistique ou bien à arrêter ce mode ci. Si l’utilisateur souhaite voir une autre statistique dans le mode AGE_DATA, toutes les informations concernant la statistiques souhaité seront demandé de nouveau.
 
 
 
