@@ -135,8 +135,7 @@ year;collision_id;vehicle_id;location;user_type;severity;gender;birth_year;purpo
 
 - **Pyramide des âges** : non réalisée (mode `AGE_DATA`).
 - **Identifiant de véhicule** : `YEAR_DATA` et `CRASH_DATA` n'acceptent qu'un `vehicle_id`
-  entier. Un identifiant contenant des lettres (`A01`, `B02`, comme dans l'exemple du
-  sujet) est rejeté comme ligne invalide.
+  entier. 
 - **Lignes mal formées** : `AGE_DATA` ne les signale pas, et un champ vide décale la
   lecture des colonnes suivantes.
 - **Fichier sans données** : `AGE_DATA` redemande un âge sans fin (quitter avec `Ctrl+D`
