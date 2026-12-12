@@ -26,7 +26,7 @@ Le programme attend **deux arguments** : le mode de traitement, puis le fichier 
 | Mode         | Structure utilisée      | État                |
 |--------------|-------------------------|---------------------|
 | `YEAR_DATA`  | tableau statique        | fonctionnel sans    |
-|										   pyramide des ages   |
+									       pyramide des ages   
 | `CRASH_DATA` | AVL + listes chaînées   | terminé             |
 | `AGE_DATA`   | liste chaînée           | terminé             |
 
