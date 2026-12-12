@@ -317,12 +317,15 @@ Arbre *chargerDonneesCrash(const char *nomFichier) {
 
     if (fgets(texte, sizeof texte, fichier) == NULL) {
         fprintf(stderr, "Erreur : fichier vide\n");
+        fclose(fichier);
         exit(EXIT_FAILURE);
     }
    while (fgets(texte, sizeof texte, fichier) != NULL) {
         numeroLigne++;
    if (analyserLigne(texte, &l) == 0 || l.annee < 2005 || l.annee > 2024) {
             fprintf(stderr, "Erreur : ligne %d invalide ", numeroLigne);
+            fclose(fichier);
+           libererArbre(racine);
             exit(EXIT_FAILURE);
         }
    long long cle = Creationdelacle(l.annee, l.collision_id);
