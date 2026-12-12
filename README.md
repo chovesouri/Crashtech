@@ -1,41 +1,40 @@
-# Crashtech
+# CrashTech
 
 Programme en C qui permet d'observer des statistiques sur les accidents de la route
 survenus en France entre 2005 et 2024, à partir d'un fichier CSV de l'ONISR.
 
-Projet de Préing2 (CY Tech) - année 2026-2027.
+Projet de Préing2 (CY Tech), année 2026-2027.
 
 **Auteurs :** Plume Peschet, Yoan Pachis, Ménélik Renaud--Mouriaux (trinôme : trinome_SUP_H)
 
-
- Compilation
+## Compilation
 
 ```
 make          # compile et produit l'exécutable ./crashTech
 make clean    # supprime les fichiers .o et l'exécutable
 ```
 
- Utilisation
+## Exécution
 
 Le programme attend **deux arguments** : le mode de traitement, puis le fichier de données.
 
+```
+./crashTech <MODE> <fichier.csv>
+```
 
-./crashTech "Mode" <fichier.csv>
+| Mode         | Structure utilisée                    | État                                        |
+|--------------|---------------------------------------|---------------------------------------------|
+| `YEAR_DATA`  | tableau statique                      | terminé (`vehicle_id` numérique uniquement) |
+| `CRASH_DATA` | AVL + listes chaînées                 | terminé (`vehicle_id` numérique uniquement) |
+| `AGE_DATA`   | liste chaînée de listes chaînées      | terminé, sauf la pyramide des âges |
 
+## Utilisation
 
-| Mode         | Structure utilisée      | État                |
-|--------------|-------------------------|---------------------|
-| `YEAR_DATA`  | tableau statique        | fonctionnel sans    |
-									       pyramide des ages   
-| `CRASH_DATA` | AVL + listes chaînées   | terminé             |
-| `AGE_DATA`   | liste chaînée           | terminé             |
+### Mode YEAR_DATA
 
-
-
-En cas d'erreur (fichier introuvable, ligne mal formée, mode inconnu...), le programme
-affiche un message explicite sur la sortie d'erreur et s'arrête avec le code 1.
-
- Mode YEAR_DATA
+```
+./crashTech YEAR_DATA data.csv
+```
 
 Après le chargement, un menu demande l'année à consulter (entre 2005 et 2024).
 Pour l'année choisie, le programme affiche :
@@ -45,8 +44,15 @@ Pour l'année choisie, le programme affiche :
 
 On peut consulter autant d'années que l'on souhaite. Saisir `0` pour quitter.
 
- Mode AGE_DATA
- 
+### Mode AGE_DATA
+
+```
+./crashTech AGE_DATA data.csv
+```
+
+**La pyramide des âges demandée dans le sujet n'a pas été réalisée** : les statistiques se
+consultent un âge à la fois.
+
 La partie AGE_DATA crée une liste chainée (A) pointant sur une autre liste chainée(B) pointant elle-même vers une structure Age_Data qui prend en paramètre trois entier : l’âge (année de l’accident – année de naissance), le genre et le type d’usagers qui sont récupérées en parcourant le fichier .csv fournit. 
 ```
 typedef struct age_data{
@@ -86,9 +92,11 @@ Souhaitez vous voir une autres statistiques ?0 : Oui    1 : Non"
 ```
 Si l’utilisateur souhaite voir une autre statistique dans le mode AGE_DATA, toutes les informations concernant la statistiques souhaité seront demandé de nouveau.
 
+### Mode CRASH_DATA
 
-
-Mode CRASH_DATA
+```
+./crashTech CRASH_DATA data.csv
+```
 
 Le programme charge tous les accidents dans un arbre AVL, puis demande l'année et
 l'identifiant (`collision_id`) d'un accident, séparés par un espace :
@@ -97,11 +105,11 @@ l'identifiant (`collision_id`) d'un accident, séparés par un espace :
 Entrez l'annee (ex: 2005) et l'ID d'accident (ex: 1) [0 0 pour quitter] : 2005 1
 ```
 
-Il affiche alors les véhicules impliqués (identifiant et motif du trajet) et, pour chacun,
-ses victimes (âge, genre, type d'usager et gravité). Si aucun accident ne correspond,
-le programme l'indique. Saisir `0 0` pour quitter.
+Il affiche les véhicules impliqués (identifiant et motif du trajet) et, pour chacun, ses
+victimes (âge, genre, type d'usager et gravité). Si aucun accident ne correspond, le
+programme l'indique. Saisir `0 0` pour quitter.
 
-Format du fichier de données
+## Format du fichier de données
 
 Fichier CSV, colonnes séparées par des points-virgules, **une ligne par victime**,
 avec une ligne d'en-tête :
@@ -111,19 +119,32 @@ year;collision_id;vehicle_id;location;user_type;severity;gender;birth_year;purpo
 2005;00000001;1;1;1;4;1;1976;1
 ```
 
-| Colonne        | Signification                                              |
-|----------------|------------------------------------------------------------|
-| `year`         | année de l'accident (2005 à 2024)                          |
-| `collision_id` | identifiant de l'accident                                  |
-| `vehicle_id`   | identifiant du véhicule (nombre entier)                    |
+| Colonne        | Signification                                                 |
+|----------------|---------------------------------------------------------------|
+| `year`         | année de l'accident (2005 à 2024)                             |
+| `collision_id` | identifiant de l'accident                                     |
+| `vehicle_id`   | identifiant du véhicule (nombre entier, voir les limitations) |
 | `location`     | place de la victime (1 conducteur, 2 passager avant, 10 piéton...) |
-| `user_type`    | 1 conducteur, 2 passager, 3 piéton                         |
-| `severity`     | 1 indemne, 2 tué, 3 blessé grave, 4 blessé léger           |
-| `gender`       | 1 masculin, 2 féminin, autre si non relevé                 |
-| `birth_year`   | année de naissance                                         |
-| `purpose`      | motif du trajet (0/-1 non renseigné, 1 à 5 motifs, 6+ autres) |s
+| `user_type`    | 1 conducteur, 2 passager, 3 piéton                            |
+| `severity`     | 1 indemne, 2 tué, 3 blessé grave, 4 blessé léger              |
+| `gender`       | 1 masculin, 2 féminin, autre si non relevé                    |
+| `birth_year`   | année de naissance                                            |
+| `purpose`      | motif du trajet (0/-1 non renseigné, 1 à 5 motifs, 6+ autres) |
 
-LIMITATIONS CONNUES 
-- la premiere ligne du csv doit être une ligne de présentation des colonnes
-- `vehicle_id` doit être un nombre entier.
+## Limitations connues
+
+- **Pyramide des âges** : non réalisée (mode `AGE_DATA`).
+- **Identifiant de véhicule** : `YEAR_DATA` et `CRASH_DATA` n'acceptent qu'un `vehicle_id`
+  entier. Un identifiant contenant des lettres (`A01`, `B02`, comme dans l'exemple du
+  sujet) est rejeté comme ligne invalide.
+- **Lignes mal formées** : `AGE_DATA` ne les signale pas, et un champ vide décale la
+  lecture des colonnes suivantes.
+- **Fichier sans données** : `AGE_DATA` redemande un âge sans fin (quitter avec `Ctrl+D`
+  ou `Ctrl+C`).
+- La première ligne du fichier doit être la ligne d'en-tête.
 - L'identifiant d'accident doit être inférieur à 1 000 000 000.
+
+## Gestion des erreurs
+
+En cas de fichier introuvable, de mode inconnu ou de ligne mal formée (`YEAR_DATA` et
+`CRASH_DATA`), le programme affiche un message d'erreur et s'arrête avec le code 1.
